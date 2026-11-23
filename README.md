@@ -1,0 +1,127 @@
+# Cinema Map
+
+Ứng dụng Android sơ đồ phòng chiếu rạp phim tương tác, phục vụ bài giữa kỳ môn **Phát triển phần mềm cho thiết bị di động**. Bài làm cá nhân, sử dụng dữ liệu giả lập.
+
+Repository: [Norfython/cinema-map-android](https://github.com/Norfython/cinema-map-android).
+
+## Tiến độ hiện tại
+
+- Đã khởi tạo project Kotlin với giao diện XML, package `com.norf.cinemamap`.
+- Đã có Gradle Wrapper và commit khởi tạo `bd3f9af` trên nhánh `main`.
+- Đang chuẩn bị tài liệu và thiết kế; màn hình hiện tại là app khung từ template.
+- Các chức năng Canvas, tương tác, bộ lọc và Bottom Sheet bên dưới là **phạm vi dự kiến**, chưa phải chức năng đã hoàn thành.
+- Chưa ghi nhận kết quả Gradle Sync, build hoặc chạy thiết bị trong tài liệu này. Việc rà soát ban đầu mới kiểm tra mã nguồn, chưa chạy Gradle vì môi trường rà soát chưa có Java.
+
+Kế hoạch chi tiết: [docs/implementation-plan.md](docs/implementation-plan.md).
+
+## Phạm vi dự kiến
+
+- Vẽ toàn bộ sơ đồ trên một Canvas: 180 đối tượng, gồm 90 ghế thường, 54 VIP và 36 ghế đôi.
+- Chia khu, có nhãn và hai lối đi dọc thẳng hàng; mỗi ghế đôi là một đối tượng chứa hai chỗ ngồi.
+- Phân biệt trống, đang chọn, đã đặt và bị khóa.
+- Pan có giới hạn, pinch-to-zoom quanh tâm hai ngón và chọn ghế chính xác sau Pan/Zoom.
+- Legend, bộ lọc loại/trạng thái, thông báo không có kết quả và Reset View có chuyển động.
+- Bottom Sheet thu gọn/mở rộng, tổng tiền giả lập, danh sách cuộn, xóa và định vị ghế; đồng bộ hai chiều với Canvas.
+- Giữ lựa chọn khi xoay, dùng được ở cả màn hình dọc và ngang.
+
+Không có backend, thanh toán hoặc đặt vé thực tế.
+
+## Môi trường và hướng dẫn chạy
+
+Thông số đọc từ cấu hình project tại commit `bd3f9af`:
+
+| Thành phần | Cấu hình |
+|---|---|
+| Ngôn ngữ / UI | Kotlin / Android Views và XML |
+| Minimum SDK | API 26 |
+| Compile / Target SDK | API 37 |
+| Android Gradle Plugin | 9.4.1 |
+| Gradle Wrapper | 9.6.0 |
+| Gradle daemon JVM toolchain | Java 25 |
+| Java source/target compatibility | Java 11 |
+
+JVM chạy Gradle và mức tương thích mã Java là hai cấu hình khác nhau. Phiên bản Android Studio và kết quả chạy thực tế sẽ được bổ sung sau khi xác nhận trên Windows.
+
+### Android Studio trên Windows
+
+1. Clone repository, hoặc dùng bản local đã kết nối GitHub. Với repo Private, đăng nhập tài khoản có quyền truy cập.
+2. Trong Android Studio chọn **Open**, mở thư mục chứa `settings.gradle.kts` và `app/`.
+3. Chờ Gradle Sync; cài SDK còn thiếu theo thông báo. Giữ cấu hình toolchain của project nếu Sync hoạt động.
+4. Chọn emulator hoặc điện thoại Android có API từ 26 trở lên.
+5. Nhấn **Run** để cài và mở ứng dụng.
+
+Lệnh kiểm tra trong PowerShell, chạy ở thư mục gốc project:
+
+```powershell
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat lintDebug
+.\gradlew.bat assembleDebug
+```
+
+Trên Linux/macOS, dùng `./gradlew` thay cho `.\gradlew.bat`. Mỗi hệ điều hành cấu hình SDK riêng qua `local.properties`; không commit file này hoặc sao chép đường dẫn SDK giữa Windows và Linux.
+
+Hiện project chỉ có các test template; các test hình học và trạng thái sẽ được thêm cùng chức năng. APK debug sau khi build thành công nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Kiến trúc và dữ liệu dự kiến
+
+```text
+app/src/main/java/com/norf/cinemamap/
+├── MainActivity.kt              # Hiện có: màn hình khung
+├── data/MockCinemaData.kt       # Dự kiến: dữ liệu cố định
+├── model/                      # Dự kiến: ghế, loại, trạng thái và bộ lọc
+├── map/                        # Dự kiến: Canvas, hình học, transform, hit-testing
+└── ui/                         # Dự kiến: ViewModel, UI state và danh sách ghế
+```
+
+Dữ liệu ghế tách khỏi lớp vẽ. ViewModel dự kiến giữ tập ID đang chọn và bộ lọc; Canvas và Bottom Sheet cùng đọc nguồn trạng thái đó. Không tạo View riêng cho từng ghế.
+
+Ghế thường/VIP có 18 đối tượng mỗi hàng, ghế đôi có 9 đối tượng mỗi hàng. Mỗi khối rộng bằng nhau để hai lối đi không lệch giữa các loại ghế. Dữ liệu cố định dành sẵn tổ hợp **Ghế đôi + Bị khóa** trả về 0 để kiểm tra thông báo không có kết quả.
+
+Chi tiết bố cục, giá và phân bố trạng thái: [mục 4 của kế hoạch](docs/implementation-plan.md#4-hợp-đồng-dữ-liệu-và-hành-vi).
+
+## Tọa độ và hit-testing dự kiến
+
+Với tọa độ screen cục bộ trong Canvas View:
+
+```text
+screen = world × scale + offset
+world = (screen - offset) / scale
+```
+
+Khi zoom, tính điểm world dưới tâm cử chỉ rồi cập nhật offset để giữ điểm đó dưới tâm mới, trong phạm vi giới hạn Pan. Khi tap, đổi screen về world trước khi kiểm tra hình học ghế; vùng kiểm tra phải khớp hình được vẽ, kể cả góc bo và ghế đôi.
+
+## Quản lý trạng thái và hiệu năng dự kiến
+
+- Dùng tập ID để tránh lựa chọn trùng; trạng thái đang chọn không ghi đè trạng thái gốc.
+- Bộ lọc không âm thầm xóa lựa chọn; Reset chỉ đổi góc nhìn.
+- ViewModel và SavedStateHandle giữ lựa chọn, bộ lọc khi xoay; tính lại viewport theo kích thước mới.
+- Chuẩn bị trước hình học và tái sử dụng Paint/Path; chỉ vẽ lại khi dữ liệu hoặc trạng thái hiển thị thay đổi.
+
+Các biện pháp này sẽ được xác minh khi triển khai; hiện chưa có số đo hiệu năng.
+
+## Thiết kế, kiểm thử và video
+
+- Figma: chưa tạo; dự kiến thiết kế giao diện sáng, nhấn indigo trước khi triển khai UI.
+- Kiểm thử: danh sách trường hợp và tiêu chí nghiệm thu nằm trong kế hoạch; chưa có kết quả chạy được ghi nhận.
+- Video: chưa quay; sẽ bổ sung link video 1–5 phút, thể hiện đủ các chức năng bắt buộc.
+
+## Nhật ký sử dụng AI Agent
+
+**Công cụ:** Codex — **mô hình:** GPT-6.1-Sol — **nền tảng hỗ trợ:** Linux. Nhật ký được tổng hợp theo ngày và nhóm nhiệm vụ.
+
+AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo phương án kỹ thuật, rà soát cấu hình và soạn thảo tài liệu. Sinh viên lựa chọn đề tài, quyết định công nghệ, khởi tạo repository, góp ý và điều chỉnh phương án theo phạm vi bài làm. Tại thời điểm ghi nhật ký, AI chưa tạo mã chức năng cho ứng dụng; việc rà soát repository mới thực hiện ở mức mã nguồn và cấu hình, chưa xác nhận kết quả build hoặc chạy trên thiết bị.
+
+| Công cụ, phiên bản, nền tảng | Thời gian truy cập | Tóm tắt prompt | Mục đích sử dụng | Nội dung AI tạo | Nội dung sinh viên tự thực hiện, chỉnh sửa và kiểm chứng |
+|---|---|---|---|---|---|
+| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ phân tích đề giữa kỳ, và xác định các yêu cầu cần đáp ứng. | Tổng hợp yêu cầu, xác định mức độ ưu tiên và tiêu chí nghiệm thu | Bảng phân tích yêu cầu, gợi ý quy mô đối tượng, danh sách chức năng và hồ sơ cần chuẩn bị | Sinh viên lựa chọn đề tài sơ đồ rạp phim và xác định phạm vi bài làm. Các tiêu chí được dùng làm cơ sở lập kế hoạch. |
+| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ lập kế hoạch thực hiện trong bốn ngày, gồm thiết kế, lập trình, kiểm thử và tài liệu | Phân chia công việc và xây dựng tiêu chí hoàn thành cho từng giai đoạn | Bản dự thảo kế hoạch, cấu trúc thư mục, phương án quản lý dữ liệu và trạng thái, danh sách kiểm thử | Sinh viên xác định thời lượng bốn ngày, yêu cầu ưu tiên thiết lập repository trước thiết kế và đề xuất cấu trúc nhật ký AI. Kế hoạch được chỉnh theo các yêu cầu này; thời lượng và phương án UI vẫn cần đánh giá khi triển khai. |
+| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Điều chỉnh bố cục ghế đôi, chuẩn bị tổ hợp lọc không có kết quả và sửa tên cột nhật ký | Hoàn thiện thiết kế dữ liệu và trường hợp kiểm thử | Phương án tổ hợp của ghế; công thức chiều rộng khối ghế; tổ hợp Ghế đôi + Bị khóa trả về 0; schema nhật ký cập nhật | Sinh viên đề xuất yêu cầu căn thẳng hai lối đi, bổ sung ca lọc rỗng. AI kiểm tra số lượng và chiều rộng bằng script; bố cục mới ở mức thiết kế. |
+| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ soạn README và kế hoạch dành cho repository; chuẩn hóa nhật ký AI | Tổ chức tài liệu theo yêu cầu nộp bài | Dự thảo README.md và docs/implementation-plan.md; bảng nhật ký AI được tổng hợp. | Sinh viên tự thực hiện setup repo, tạo dự án Android và điều chỉnh lại nhật ký AI. |
+
+### Nguyên tắc cập nhật
+
+- Ghi ngày sử dụng, nhóm nhiệm vụ và nội dung hỗ trợ thực tế; không yêu cầu ghi giờ truy cập.
+- Khi AI hỗ trợ lập trình, bổ sung đường dẫn file, lớp/hàm liên quan và mã commit nếu có.
+- Phân biệt nội dung AI đề xuất với phần sinh viên tự thực hiện, điều chỉnh và kiểm chứng; ghi rõ lỗi hoặc hạn chế phát hiện được.
+- Chỉ ghi kết quả build, kiểm thử và vận hành sau khi thực hiện; nếu chưa kiểm chứng thì nêu đúng trạng thái.
+- Tóm tắt prompt bảo toàn yêu cầu và ràng buộc chính; lưu prompt nguyên văn là tùy chọn, không công khai thông tin đăng nhập hoặc dữ liệu riêng tư.
