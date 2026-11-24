@@ -24,6 +24,12 @@ Phạm vi: sơ đồ tĩnh theo thiết kế có sẵn. Chưa có tương tác c
 - Fonts Tinos/Roboto và poster dùng bản local từ `design-assets/`; nguồn và giấy phép giữ tại đó.
 - Không thêm lifecycle/RecyclerView/coroutines trước khi sử dụng ở ngày 2. Giữ một bộ model/geometry dùng chung.
 
+## Sửa bố cục ngang theo phản hồi
+
+Bỏ bố cục hai cột đã tự điều chỉnh trước đó. Header phim và bộ lọc nằm trên; sơ đồ ở giữa, Legend bên trái, Toàn cảnh bên phải; vé tóm tắt trải ngang dưới cùng với tổng tiền bên phải theo `docs/design/screens/landscape/l00-empty.png`. TicketDrawable dùng khoét hai mép ở giữa và bo đáy khi ngang. Màn hình dọc giữ nguyên bố cục.
+
+Đã đổi message commit tài liệu thành `docs: record static map verification and device screenshots`, không chứa “day one”.
+
 ## Tự chạy và duyệt mốc 1
 
 Mở project hiện tại trong Android Studio, chọn thiết bị và Run `app`, hoặc cài `app/build/outputs/apk/debug/app-debug.apk`. Không tạo project mới.

@@ -138,6 +138,7 @@ AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo ph�
 
 ### Nguyên tắc cập nhật
 
+
 - Ghi ngày sử dụng, nhóm nhiệm vụ và nội dung hỗ trợ thực tế; không yêu cầu ghi giờ truy cập.
 - Khi AI hỗ trợ lập trình, bổ sung đường dẫn file, lớp/hàm liên quan và mã commit nếu có.
 - Phân biệt nội dung AI đề xuất với phần sinh viên tự thực hiện, điều chỉnh và kiểm chứng; ghi rõ lỗi hoặc hạn chế phát hiện được.

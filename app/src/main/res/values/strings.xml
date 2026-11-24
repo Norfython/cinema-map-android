@@ -26,4 +26,13 @@
   <string name="vip_filter">VIP</string>
   <string name="couple_filter">Đôi</string>
   <string name="status_filter">Trạng thái ⌄</string>
+    <string name="film_landscape">Spider-Man: Brand New Day</string>
+    <string name="room_number">03</string>
+    <string name="legend_available">□ Trống</string>
+    <string name="legend_selected">■ Đang chọn</string>
+    <string name="legend_booked">▰ Đã đặt</string>
+    <string name="legend_locked">× Khóa</string>
+    <string name="empty_hint_landscape">Chạm ghế trống trên sơ đồ</string>
+    <string name="total_label_landscape">Tổng tạm tính</string>
+    <string name="details_placeholder">Chi tiết ⌃</string>
 </resources>

@@ -17,7 +17,10 @@ class MainActivity : AppCompatActivity() {
    v.setPadding(bars.left,bars.top,bars.right,bars.bottom)
    insets
   }
-  binding.selectionSheet.background=com.norf.cinemamap.ui.TicketDrawable(resources.displayMetrics.density)
+  binding.selectionSheet.background=com.norf.cinemamap.ui.TicketDrawable(
+   resources.displayMetrics.density,
+   resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+  )
   binding.cinemaMap.render(MockCinemaData.create())
  }
 }

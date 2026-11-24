@@ -2,17 +2,18 @@ package com.norf.cinemamap.ui
 import android.graphics.*
 import android.graphics.drawable.Drawable
 /** Scalable ticket silhouette; dimensions are density-independent. */
-class TicketDrawable(private val density: Float) : Drawable() {
+class TicketDrawable(private val density: Float, private val landscape: Boolean = false) : Drawable() {
  private val paint=Paint(Paint.ANTI_ALIAS_FLAG)
  private val outline=Path()
  private val rect=RectF()
  override fun onBoundsChange(bounds: Rect) {
   val w=bounds.width().toFloat(); val h=bounds.height().toFloat(); val d=density
-  rect.set(0f,0f,w,h+20*d)
+  rect.set(0f,0f,w,if (landscape) h else h+20*d)
   outline.reset(); outline.fillType=Path.FillType.EVEN_ODD
   outline.addRoundRect(rect,20*d,20*d,Path.Direction.CW)
-  outline.addCircle(0f,h*0.64f,12*d,Path.Direction.CW)
-  outline.addCircle(w,h*0.64f,12*d,Path.Direction.CW)
+  val notchY = h * if (landscape) 0.5f else 0.64f
+  outline.addCircle(0f,notchY,12*d,Path.Direction.CW)
+  outline.addCircle(w,notchY,12*d,Path.Direction.CW)
  }
  override fun draw(canvas: Canvas) {
   val d=density; val w=bounds.width().toFloat(); val h=bounds.height().toFloat()
@@ -24,7 +25,7 @@ class TicketDrawable(private val density: Float) : Drawable() {
   while(y<h) { canvas.drawRect(2*d,y,5*d,y+5*d,paint); canvas.drawRect(w-5*d,y,w-2*d,y+5*d,paint); y+=12*d }
   paint.color=0xFFDED2C8.toInt()
   var x=18*d
-  while(x<w-18*d) { canvas.drawCircle(x,h*0.64f,0.7f*d,paint); x+=6*d }
+  if (!landscape) while(x<w-18*d) { canvas.drawCircle(x,h*0.64f,0.7f*d,paint); x+=6*d }
   canvas.restore()
  }
  override fun setAlpha(alpha: Int) { paint.alpha=alpha; invalidateSelf() }
