@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-24",
+  "assets": [
+    {
+      "id": "44:4",
+      "name": "chevron-up",
+      "width": 12,
+      "height": 12,
+      "path": "icons/chevron-up.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 218,
+      "sha256": "2885a7726bf9b2e8eae57b0e44223e1c9a4fe8c4bc57e15959de3c0571d68a8e"
+    },
+    {
+      "id": "44:7",
+      "name": "chevron-down",
+      "width": 12,
+      "height": 12,
+      "path": "icons/chevron-down.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 218,
+      "sha256": "58db2d6d9c49c9213eec1ed0bc2a17a9ebba3a129344c7aa5a50eb9470e1ee79"
+    },
+    {
+      "id": "44:10",
+      "name": "reset",
+      "width": 16,
+      "height": 16,
+      "path": "icons/reset.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 576,
+      "sha256": "079dfa1dee97e3206793d57766bea810d91cd4edc7d626d99f686a0e7755c8a3"
+    },
+    {
+      "id": "44:13",
+      "name": "back",
+      "width": 20,
+      "height": 20,
+      "path": "icons/back.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 223,
+      "sha256": "cccd4eee0d51dfc1334c83e671e943dbff877ba5c19d21735b486c2165614a85"
+    },
+    {
+      "id": "46:946",
+      "name": "ticket-background",
+      "width": 428,
+      "height": 214,
+      "path": "ticket/ticket-background.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 345,
+      "sha256": "5672ceb3c04eeb022a06b255af5fd5f4eb04141ec0a6e1ddb48df3419812eb6b"
+    },
+    {
+      "id": "46:949",
+      "name": "ticket-outline",
+      "width": 428,
+      "height": 214,
+      "path": "ticket/ticket-outline.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 302,
+      "sha256": "f125803317c81d58dfc03feadb03cdf633c97dec075be8343dd541662fcdbb69"
+    },
+    {
+      "id": "46:951",
+      "name": "ticket-filmstrip-left",
+      "width": 7,
+      "height": 214,
+      "path": "ticket/ticket-filmstrip-left.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 162,
+      "sha256": "e6a9341e5803311145ff6a4a80c18ea00ac49a6daf5c240b2bd3d2ffc1418fdb"
+    },
+    {
+      "id": "46:952",
+      "name": "ticket-filmstrip-right",
+      "width": 7,
+      "height": 214,
+      "path": "ticket/ticket-filmstrip-right.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 162,
+      "sha256": "e6a9341e5803311145ff6a4a80c18ea00ac49a6daf5c240b2bd3d2ffc1418fdb"
+    },
+    {
+      "id": "46:953",
+      "name": "ticket-filmstrip-hole",
+      "width": 3,
+      "height": 6,
+      "path": "ticket/ticket-filmstrip-hole.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 241,
+      "sha256": "b1b8b4380c0b37eca14fe168f0a7745d7240b006fa3ef9cd4d0331854c8926cf"
+    },
+    {
+      "id": "46:977",
+      "name": "ticket-perforation-dot",
+      "width": 1.5999984741210938,
+      "height": 1.600006103515625,
+      "path": "ticket/ticket-perforation-dot.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 298,
+      "sha256": "e06beeacebb3cea6aef89d34895623758d48352e0482c7b0f9f0146d8c6f3211"
+    },
+    {
+      "id": "46:1038",
+      "name": "spider-eye-left",
+      "width": 9,
+      "height": 10.818181991577148,
+      "path": "icons/spider-eye-left.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 300,
+      "sha256": "7fb6aca315be3add96ee14ef7f516cc5aa861ca066142c4ae7eac09d7085065c"
+    },
+    {
+      "id": "46:1039",
+      "name": "spider-eye-right",
+      "width": 9,
+      "height": 10.818181991577148,
+      "path": "icons/spider-eye-right.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 295,
+      "sha256": "527e1a929b6cf0bff28e9ea8d3ba9e953863b50b78f2f61a2ecf9b018e72c460"
+    },
+    {
+      "id": "46:113",
+      "name": "cinema-screen-curve",
+      "width": 246,
+      "height": 36,
+      "path": "canvas/cinema-screen-curve.svg",
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 488,
+      "sha256": "531ba11eea2f0a0f95faf463fee3429ae5856a0196342aac69d1bd8597fc303b"
+    },
+    {
+      "name": "poster-06",
+      "path": "poster/spider-man-brand-new-day-06.jpg",
+      "source": "https://www.impawards.com/2026/posters/spiderman_brand_new_day_ver2.jpg",
+      "sourcePage": "https://www.impawards.com/2026/spiderman_brand_new_day_ver2.html",
+      "width": 509,
+      "height": 755,
+      "bytes": 99000,
+      "sha256": "7d3ed3fd5531182979b159ed890bc20902b3f4884b99097d4db1b32d2c91178a"
+    },
+    {
+      "path": "fonts/tinos/Tinos-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Regular.ttf",
+      "bytes": 521588,
+      "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61"
+    },
+    {
+      "path": "fonts/tinos/Tinos-Bold.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/tinos/Tinos-Bold.ttf",
+      "bytes": 597880,
+      "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b"
+    },
+    {
+      "path": "fonts/tinos/OFL.txt",
+      "source": "https://raw.githubusercontent.com/googlefonts/tinos/main/OFL.txt",
+      "bytes": 4383,
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
+    },
+    {
+      "path": "fonts/roboto/Roboto-Variable.ttf",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth,wght%5D.ttf",
+      "bytes": 488584,
+      "sha256": "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134"
+    },
+    {
+      "path": "fonts/roboto/OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/OFL.txt",
+      "bytes": 4394,
+      "sha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41"
+    },
+    {
+      "id": "68:15945",
+      "name": "info",
+      "path": "icons/info.svg",
+      "width": 14,
+      "height": 14,
+      "source": "Figma T8 · Final UI UX",
+      "bytes": 653,
+      "sha256": "5e398eb61392384ab408e63f18f3091819e3ac8d237f74470a47f6c72c85d776"
+    },
+    {
+      "id": "83:16217",
+      "name": "vip-c-crown",
+      "path": "icons/vip-c-crown.svg",
+      "width": 10,
+      "height": 4.583333492279053,
+      "source": "Approved T8 VIP C component",
+      "bytes": 218,
+      "sha256": "84b0fd1a1f5ab92c4d6705a2a5b761e64f110f59a31a6f1d89c2dc1e396ba11a"
+    }
+  ]
+}

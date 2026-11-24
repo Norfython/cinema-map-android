@@ -1,0 +1,936 @@
+{
+  "date": "2026-11-24",
+  "rows": [
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "columns": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "members": [
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12"
+  ],
+  "label": "Vùng trung tâm",
+  "frames": [
+    {
+      "frameId": "46:68",
+      "canvasId": "46:105",
+      "guideId": "87:24868",
+      "parentId": "46:115",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:1797",
+      "canvasId": "46:1834",
+      "guideId": "87:24872",
+      "parentId": "46:1844",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:2788",
+      "canvasId": "46:2825",
+      "guideId": "87:24876",
+      "parentId": "46:2835",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:3776",
+      "canvasId": "46:3813",
+      "guideId": "87:24880",
+      "parentId": "46:3823",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:4294",
+      "canvasId": "46:4331",
+      "guideId": "87:24884",
+      "parentId": "46:4341",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:5279",
+      "canvasId": "46:5316",
+      "guideId": "87:24888",
+      "parentId": "46:5326",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:6265",
+      "canvasId": "46:6302",
+      "guideId": "87:24892",
+      "parentId": "46:6312",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:7262",
+      "canvasId": "46:7299",
+      "guideId": "87:24896",
+      "parentId": "46:7309",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:8253",
+      "canvasId": "46:8290",
+      "guideId": "87:24900",
+      "parentId": "46:8300",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:9240",
+      "canvasId": "46:9277",
+      "guideId": "87:24904",
+      "parentId": "46:9287",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:9666",
+      "canvasId": "46:9703",
+      "guideId": "87:24908",
+      "parentId": "46:9713",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "46:10117",
+      "canvasId": "46:10154",
+      "guideId": "87:24912",
+      "parentId": "46:10164",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "48:6954",
+      "canvasId": "48:6991",
+      "guideId": "87:24916",
+      "parentId": "48:7001",
+      "canvasBounds": {
+        "x": 446.2021484375,
+        "y": 101.798095703125,
+        "width": 73.6260986328125,
+        "height": 47.16566848754883
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 446.2021484375,
+        "y": 94.94873046875,
+        "width": 73.6260986328125,
+        "height": 6.299999713897705,
+        "fontSize": 5.249999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.6299999356269836,
+        "dash": [
+          2.0999999046325684,
+          1.3999998569488525
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 2.799999713897705,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "48:7973",
+      "canvasId": "48:8010",
+      "guideId": "87:24920",
+      "parentId": "48:8020",
+      "canvasBounds": {
+        "x": 446.2021484375,
+        "y": 101.798095703125,
+        "width": 73.6260986328125,
+        "height": 47.16566848754883
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 446.2021484375,
+        "y": 94.94873046875,
+        "width": 73.6260986328125,
+        "height": 6.299999713897705,
+        "fontSize": 5.249999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.6299999356269836,
+        "dash": [
+          2.0999999046325684,
+          1.3999998569488525
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 2.799999713897705,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "48:8424",
+      "canvasId": "48:8461",
+      "guideId": "87:24924",
+      "parentId": "48:8471",
+      "canvasBounds": {
+        "x": 446.2021484375,
+        "y": 31.798095703125,
+        "width": 73.6260986328125,
+        "height": 47.16566848754883
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 446.2021484375,
+        "y": 24.94873046875,
+        "width": 73.6260986328125,
+        "height": 6.299999713897705,
+        "fontSize": 5.249999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.6299999356269836,
+        "dash": [
+          2.0999999046325684,
+          1.3999998569488525
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 2.799999713897705,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:8655",
+      "canvasId": "52:8692",
+      "guideId": "87:24928",
+      "parentId": "52:8702",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:9646",
+      "canvasId": "52:9683",
+      "guideId": "87:24932",
+      "parentId": "52:9693",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.14013671875,
+        "width": 105.18000030517578,
+        "height": 67.37980651855469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.355224609375,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:10621",
+      "canvasId": "52:10658",
+      "guideId": "87:24936",
+      "parentId": "52:10668",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:11596",
+      "canvasId": "52:11633",
+      "guideId": "87:24940",
+      "parentId": "52:11643",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:12583",
+      "canvasId": "52:12620",
+      "guideId": "87:24944",
+      "parentId": "52:12630",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "52:13618",
+      "canvasId": "52:13655",
+      "guideId": "87:24948",
+      "parentId": "52:13665",
+      "canvasBounds": {
+        "x": 150.860107421875,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.860107421875,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "59:12090",
+      "canvasId": "59:12127",
+      "guideId": "87:24952",
+      "parentId": "59:12137",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "59:13075",
+      "canvasId": "59:13112",
+      "guideId": "87:24956",
+      "parentId": "59:13122",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    },
+    {
+      "frameId": "59:14060",
+      "canvasId": "59:14097",
+      "guideId": "87:24960",
+      "parentId": "59:14107",
+      "canvasBounds": {
+        "x": 150.8599853515625,
+        "y": 197.1396484375,
+        "width": 105.18000030517578,
+        "height": 67.38029479980469
+      },
+      "label": {
+        "text": "Vùng trung tâm",
+        "x": 150.8599853515625,
+        "y": 187.35498046875,
+        "width": 105.18000030517578,
+        "height": 9,
+        "fontSize": 7.499999523162842,
+        "opacity": 1
+      },
+      "stroke": {
+        "width": 0.8999999761581421,
+        "dash": [
+          2.999999761581421,
+          1.9999998807907104
+        ],
+        "opacity": 1,
+        "variableId": "VariableID:43:19"
+      },
+      "cornerRadius": 3.999999761581421,
+      "seatCount": 24,
+      "includesAll": true,
+      "extraSeats": 0,
+      "labelSeatOverlaps": 0,
+      "leader": false,
+      "interactive": false
+    }
+  ],
+  "implementation": "Union world bounds of 24 seat IDs E07-H12; dashed accent outline without fill or leader, label directly above. Transform with seats. No hit target.",
+  "removedLeaderCount": 24
+}

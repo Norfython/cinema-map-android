@@ -1,0 +1,9 @@
+<svg width="246" height="36" viewBox="0 0 246 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.7">
+<mask id="path-1-inside-1_46_113" fill="white">
+<path d="M0 36C0 16.1178 16.1177 0 36 0H210C229.882 0 246 16.1178 246 36H0Z"/>
+</mask>
+<path d="M0 36C0 15.0132 17.0132 -2 38 -2H208C228.987 -2 246 15.0132 246 36C246 17.2223 229.882 2 210 2H36C16.1177 2 0 17.2223 0 36ZM246 36H0H246ZM0 36V0V36ZM246 0V36V0Z" fill="#B63A42" mask="url(#path-1-inside-1_46_113)"/>
+</g>
+</svg>
+

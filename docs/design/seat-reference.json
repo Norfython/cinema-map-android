@@ -1,0 +1,1631 @@
+{
+  "frameId": "46:68",
+  "canvasId": "46:105",
+  "units": "Figma px relative to Cinema Canvas; visual reference, not canonical world coordinates",
+  "canvas": {
+    "width": 384,
+    "height": 434
+  },
+  "seats": [
+    {
+      "id": "A01",
+      "x": 41,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A02",
+      "x": 58.0999755859375,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A03",
+      "x": 75.199951171875,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A04",
+      "x": 92.300048828125,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A05",
+      "x": 109.4000244140625,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A06",
+      "x": 126.5,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:29",
+      "variant": "Type=Standard, State=Locked"
+    },
+    {
+      "id": "A07",
+      "x": 153.8599853515625,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A08",
+      "x": 170.9599609375,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A09",
+      "x": 188.0599365234375,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A10",
+      "x": 205.1600341796875,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A11",
+      "x": 222.260009765625,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A12",
+      "x": 239.3599853515625,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A13",
+      "x": 266.719970703125,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A14",
+      "x": 283.8199462890625,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A15",
+      "x": 300.919921875,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A16",
+      "x": 318.02001953125,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A17",
+      "x": 335.1199951171875,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "A18",
+      "x": 352.219970703125,
+      "y": 117.969970703125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B01",
+      "x": 41,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B02",
+      "x": 58.0999755859375,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B03",
+      "x": 75.199951171875,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B04",
+      "x": 92.300048828125,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B05",
+      "x": 109.4000244140625,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B06",
+      "x": 126.5,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B07",
+      "x": 153.8599853515625,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B08",
+      "x": 170.9599609375,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B09",
+      "x": 188.0599365234375,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B10",
+      "x": 205.1600341796875,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B11",
+      "x": 222.260009765625,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B12",
+      "x": 239.3599853515625,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:25",
+      "variant": "Type=Standard, State=Booked"
+    },
+    {
+      "id": "B13",
+      "x": 266.719970703125,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B14",
+      "x": 283.8199462890625,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B15",
+      "x": 300.919921875,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B16",
+      "x": 318.02001953125,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B17",
+      "x": 335.1199951171875,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "B18",
+      "x": 352.219970703125,
+      "y": 135.070068359375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C01",
+      "x": 41,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C02",
+      "x": 58.0999755859375,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C03",
+      "x": 75.199951171875,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C04",
+      "x": 92.300048828125,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C05",
+      "x": 109.4000244140625,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C06",
+      "x": 126.5,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C07",
+      "x": 153.8599853515625,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C08",
+      "x": 170.9599609375,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C09",
+      "x": 188.0599365234375,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C10",
+      "x": 205.1600341796875,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C11",
+      "x": 222.260009765625,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C12",
+      "x": 239.3599853515625,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C13",
+      "x": 266.719970703125,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C14",
+      "x": 283.8199462890625,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C15",
+      "x": 300.919921875,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C16",
+      "x": 318.02001953125,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C17",
+      "x": 335.1199951171875,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "C18",
+      "x": 352.219970703125,
+      "y": 152.169921875,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D01",
+      "x": 41,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D02",
+      "x": 58.0999755859375,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D03",
+      "x": 75.199951171875,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D04",
+      "x": 92.300048828125,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D05",
+      "x": 109.4000244140625,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D06",
+      "x": 126.5,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D07",
+      "x": 153.8599853515625,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D08",
+      "x": 170.9599609375,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D09",
+      "x": 188.0599365234375,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D10",
+      "x": 205.1600341796875,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D11",
+      "x": 222.260009765625,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D12",
+      "x": 239.3599853515625,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D13",
+      "x": 266.719970703125,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D14",
+      "x": 283.8199462890625,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D15",
+      "x": 300.919921875,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D16",
+      "x": 318.02001953125,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D17",
+      "x": 335.1199951171875,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "D18",
+      "x": 352.219970703125,
+      "y": 169.27001953125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:15",
+      "variant": "Type=Standard, State=Available"
+    },
+    {
+      "id": "E01",
+      "x": 41,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E02",
+      "x": 58.0999755859375,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E03",
+      "x": 75.199951171875,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E04",
+      "x": 92.300048828125,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E05",
+      "x": 109.4000244140625,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E06",
+      "x": 126.5,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E07",
+      "x": 153.8599853515625,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E08",
+      "x": 170.9599609375,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E09",
+      "x": 188.0599365234375,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E10",
+      "x": 205.1600341796875,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E11",
+      "x": 222.260009765625,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E12",
+      "x": 239.3599853515625,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E13",
+      "x": 266.719970703125,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E14",
+      "x": 283.8199462890625,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E15",
+      "x": 300.919921875,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E16",
+      "x": 318.02001953125,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E17",
+      "x": 335.1199951171875,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "E18",
+      "x": 352.219970703125,
+      "y": 198.340087890625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F01",
+      "x": 41,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F02",
+      "x": 58.0999755859375,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F03",
+      "x": 75.199951171875,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F04",
+      "x": 92.300048828125,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F05",
+      "x": 109.4000244140625,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F06",
+      "x": 126.5,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:47",
+      "variant": "Type=VIP, State=Locked"
+    },
+    {
+      "id": "F07",
+      "x": 153.8599853515625,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F08",
+      "x": 170.9599609375,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F09",
+      "x": 188.0599365234375,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F10",
+      "x": 205.1600341796875,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F11",
+      "x": 222.260009765625,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F12",
+      "x": 239.3599853515625,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F13",
+      "x": 266.719970703125,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F14",
+      "x": 283.8199462890625,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F15",
+      "x": 300.919921875,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F16",
+      "x": 318.02001953125,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F17",
+      "x": 335.1199951171875,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "F18",
+      "x": 352.219970703125,
+      "y": 215.43994140625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "G01",
+      "x": 41,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G02",
+      "x": 58.0999755859375,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G03",
+      "x": 75.199951171875,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G04",
+      "x": 92.300048828125,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G05",
+      "x": 109.4000244140625,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G06",
+      "x": 126.5,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G07",
+      "x": 153.8599853515625,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G08",
+      "x": 170.9599609375,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G09",
+      "x": 188.0599365234375,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G10",
+      "x": 205.1600341796875,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G11",
+      "x": 222.260009765625,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G12",
+      "x": 239.3599853515625,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:43",
+      "variant": "Type=VIP, State=Booked"
+    },
+    {
+      "id": "G13",
+      "x": 266.719970703125,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "G14",
+      "x": 283.8199462890625,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:37",
+      "variant": "Type=VIP, State=Selected"
+    },
+    {
+      "id": "G15",
+      "x": 300.919921875,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:37",
+      "variant": "Type=VIP, State=Selected"
+    },
+    {
+      "id": "G16",
+      "x": 318.02001953125,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "G17",
+      "x": 335.1199951171875,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "G18",
+      "x": 352.219970703125,
+      "y": 232.5400390625,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H01",
+      "x": 41,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H02",
+      "x": 58.0999755859375,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H03",
+      "x": 75.199951171875,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H04",
+      "x": 92.300048828125,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H05",
+      "x": 109.4000244140625,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H06",
+      "x": 126.5,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H07",
+      "x": 153.8599853515625,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H08",
+      "x": 170.9599609375,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H09",
+      "x": 188.0599365234375,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H10",
+      "x": 205.1600341796875,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H11",
+      "x": 222.260009765625,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H12",
+      "x": 239.3599853515625,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H13",
+      "x": 266.719970703125,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H14",
+      "x": 283.8199462890625,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H15",
+      "x": 300.919921875,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H16",
+      "x": 318.02001953125,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H17",
+      "x": 335.1199951171875,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "H18",
+      "x": 352.219970703125,
+      "y": 249.639892578125,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I01",
+      "x": 41,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I02",
+      "x": 58.0999755859375,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I03",
+      "x": 75.199951171875,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I04",
+      "x": 92.300048828125,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I05",
+      "x": 109.4000244140625,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I06",
+      "x": 126.5,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I07",
+      "x": 153.8599853515625,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I08",
+      "x": 170.9599609375,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I09",
+      "x": 188.0599365234375,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I10",
+      "x": 205.1600341796875,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I11",
+      "x": 222.260009765625,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I12",
+      "x": 239.3599853515625,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I13",
+      "x": 266.719970703125,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I14",
+      "x": 283.8199462890625,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I15",
+      "x": 300.919921875,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I16",
+      "x": 318.02001953125,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I17",
+      "x": 335.1199951171875,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "I18",
+      "x": 352.219970703125,
+      "y": 266.739990234375,
+      "width": 13.679999351501465,
+      "height": 13.679999351501465,
+      "componentId": "44:33",
+      "variant": "Type=VIP, State=Available"
+    },
+    {
+      "id": "J01",
+      "x": 41,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J02",
+      "x": 75.199951171875,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J03",
+      "x": 109.4000244140625,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J04",
+      "x": 153.8599853515625,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J05",
+      "x": 188.0599365234375,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J06",
+      "x": 222.260009765625,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "J07",
+      "x": 266.719970703125,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    },
+    {
+      "id": "J08",
+      "x": 300.919921875,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    },
+    {
+      "id": "J09",
+      "x": 335.1199951171875,
+      "y": 295.81005859375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    },
+    {
+      "id": "K01",
+      "x": 41,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K02",
+      "x": 75.199951171875,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K03",
+      "x": 109.4000244140625,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K04",
+      "x": 153.8599853515625,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K05",
+      "x": 188.0599365234375,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K06",
+      "x": 222.260009765625,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:63",
+      "variant": "Type=Couple, State=Booked"
+    },
+    {
+      "id": "K07",
+      "x": 266.719970703125,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    },
+    {
+      "id": "K08",
+      "x": 300.919921875,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    },
+    {
+      "id": "K09",
+      "x": 335.1199951171875,
+      "y": 312.909912109375,
+      "width": 30.779998779296875,
+      "height": 13.679999351501465,
+      "componentId": "44:51",
+      "variant": "Type=Couple, State=Available"
+    }
+  ]
+}

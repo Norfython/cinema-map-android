@@ -1,0 +1,161 @@
+{
+  "status": "Direction C / Badge approved and applied; A / Lounge and B / Piping retained for reference",
+  "date": "2026-11-24",
+  "fileKey": "vo0lZ1oZ1qaZWT8BQUBAiR",
+  "componentSetId": "75:16032",
+  "sectionId": "75:16033",
+  "reviewFrameId": "44:102",
+  "properties": {
+    "Label#75:0": {
+      "type": "TEXT",
+      "defaultValue": "14"
+    },
+    "Direction": {
+      "type": "VARIANT",
+      "defaultValue": "Lounge",
+      "variantOptions": [
+        "Lounge",
+        "Piping",
+        "Badge"
+      ]
+    },
+    "State": {
+      "type": "VARIANT",
+      "defaultValue": "Available",
+      "variantOptions": [
+        "Available",
+        "Selected",
+        "Booked",
+        "Locked"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "75:15942",
+      "name": "Direction=Lounge, State=Available",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15949",
+      "name": "Direction=Lounge, State=Selected",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15958",
+      "name": "Direction=Lounge, State=Booked",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15965",
+      "name": "Direction=Lounge, State=Locked",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15972",
+      "name": "Direction=Piping, State=Available",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15979",
+      "name": "Direction=Piping, State=Selected",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15988",
+      "name": "Direction=Piping, State=Booked",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:15995",
+      "name": "Direction=Piping, State=Locked",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:16002",
+      "name": "Direction=Badge, State=Available",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:16009",
+      "name": "Direction=Badge, State=Selected",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:16018",
+      "name": "Direction=Badge, State=Booked",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "75:16025",
+      "name": "Direction=Badge, State=Locked",
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "sampleScales": {
+    "enlarged": 1.75,
+    "fit": 0.4275
+  },
+  "reviewInstances": 48,
+  "approvedScreen": {
+    "id": "46:68",
+    "seats": 180,
+    "studyInstances": 0,
+    "vipCInstances": 90
+  },
+  "bounds": {
+    "sectionBottom": 820,
+    "boardHeight": 860
+  },
+  "badgeTypographyRevision": {
+    "availableSize": 14,
+    "selectedSize": 13,
+    "weight": "Bold",
+    "note": "Approved C: crown reduced and spacing adjusted to prioritize seat number."
+  },
+  "badgeGeometryRevision": {
+    "backrest": {
+      "x": 2,
+      "y": 1,
+      "width": 28,
+      "height": 28,
+      "topRadius": 7,
+      "bottomRadius": 5
+    },
+    "cushion": {
+      "x": 1,
+      "y": 25,
+      "width": 30,
+      "height": 6,
+      "radius": 3
+    },
+    "armrests": {
+      "leftX": 0.5,
+      "rightX": 28.5,
+      "y": 18.5,
+      "width": 3,
+      "height": 10.5,
+      "radius": 1.5
+    },
+    "note": "Approved C: same geometry across four states; applied to shared final VIP components; 14/13 Bold retained."
+  },
+  "selectedDirection": "Badge",
+  "finalComponentMapping": {
+    "Available": "44:33",
+    "Selected": "44:37",
+    "Booked": "44:43",
+    "Locked": "44:47"
+  }
+}
