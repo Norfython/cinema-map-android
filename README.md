@@ -8,9 +8,10 @@ Repository: [Norfython/cinema-map-android](https://github.com/Norfython/cinema-m
 
 - Đã khởi tạo project Kotlin với giao diện XML, package `com.norf.cinemamap`.
 - Đã có Gradle Wrapper và commit khởi tạo `bd3f9af` trên nhánh `main`.
-- Đã chốt thiết kế T8 và chuẩn bị bộ bàn giao UI/UX; màn hình ứng dụng hiện vẫn là app khung từ template.
-- Các chức năng Canvas, tương tác, bộ lọc và Bottom Sheet bên dưới là **phạm vi dự kiến**, chưa phải chức năng đã hoàn thành.
-- Chưa ghi nhận kết quả Gradle Sync, build hoặc chạy thiết bị trong tài liệu này. Việc rà soát ban đầu mới kiểm tra mã nguồn, chưa chạy Gradle vì môi trường rà soát chưa có Java.
+- Đã triển khai sơ đồ tĩnh ngày 1: một Canvas, 180 đối tượng / 198 chỗ, hai lối đi, khung trung tâm 24 ghế và dữ liệu xác định.
+- Giao diện XML dùng View Binding, fonts/ảnh local, nền sáng ivory/burgundy, tổng tiền ban đầu 0đ; có bố cục dọc và ngang.
+- Chưa có pan/zoom, chọn ghế, bộ lọc, popup chú thích, Reset hoặc Bottom Sheet nghiệp vụ. Các nút/chip hiện chỉ trình bày giao diện.
+- Kiểm tra ngày 24/11/2026: `testDebugUnitTest`, `lintDebug`, `assembleDebug` thành công; 5 unit tests, 0 lỗi lint, 6 cảnh báo (phiên bản dependencies, icon template, gợi ý KTX). Đã cài/chạy và xem dọc/ngang trên Pixel 5 API 30 (Android 11).
 
 Kế hoạch chi tiết: [docs/implementation-plan.md](docs/implementation-plan.md).
 
@@ -133,6 +134,7 @@ AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo ph�
 | Codex, GPT-6.1-Sol | 24/11/2026 | Đối chiếu và chỉnh năm vấn đề thị giác/tương tác được phát hiện khi rà soát giao diện | Cải thiện nhận diện loại ghế, độ rõ của thao tác và độ chính xác của focus trước khi triển khai | Chỉnh component VIP và khấc ghế đôi; căn giữa nút xóa lọc, thêm khoảng thở; sửa tọa độ focus G14/G15; bổ sung nút Chú thích có liên kết; xuất lại 35 ảnh và cập nhật đặc tả, snapshot, manifests | Sinh viên trực tiếp rà soát bộ ảnh, chỉ ra năm vấn đề, mô tả tình huống zoom làm mất nhãn khu và đề xuất hướng khắc phục. AI kiểm tra cấu trúc Figma, thực hiện sửa và kiểm tra số đo/liên kết; sinh viên tiếp tục xem xét bản sửa. |
 | Codex, GPT-6.1-Sol | 24/11/2026 | Bổ sung bounding box để nhận diện khu ghế trung tâm | Hỗ trợ định hướng trên sơ đồ mà không che trạng thái ghế | Khung nét đứt nhẹ quanh E–H cột 07–12 trên 24 màn hình; ảnh xuất, metadata và đặc tả vẽ/hit-testing | Sinh viên đề xuất khoanh vùng trung tâm và yêu cầu bổ sung sau khi xem phương án. Sau đó kiểm tra box bao đúng 24 ghế, không bao ghế lân cận và nhãn không chồng lên ghế. |
 | Antigravity, Gemini 4 Hydrogen | 24/11/2026 | Rà soát thiết kế UI/UX, đặt câu hỏi đánh giá và kiểm tra lại bản sửa | Kiểm thử thị giác độc lập trước khi lập trình Android | Nhận xét về UI tốt, bộ 11 câu hỏi đánh giá UI và kết quả kiểm tra lại bản sửa | Sinh viên đối chiếu trên ảnh Figma, hiệu chỉnh lại các chi tiết nhỏ và kiểm tra lại từng màn hình sau sửa. |
+
 
 ### Nguyên tắc cập nhật
 
