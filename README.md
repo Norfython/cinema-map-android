@@ -8,16 +8,19 @@ Repository: [Norfython/cinema-map-android](https://github.com/Norfython/cinema-m
 
 - Đã khởi tạo project Kotlin với giao diện XML, package `com.norf.cinemamap`.
 - Đã có Gradle Wrapper và commit khởi tạo `bd3f9af` trên nhánh `main`.
-- Đang chuẩn bị tài liệu và thiết kế; màn hình hiện tại là app khung từ template.
+- Đã chốt thiết kế T8 và chuẩn bị bộ bàn giao UI/UX; màn hình ứng dụng hiện vẫn là app khung từ template.
 - Các chức năng Canvas, tương tác, bộ lọc và Bottom Sheet bên dưới là **phạm vi dự kiến**, chưa phải chức năng đã hoàn thành.
 - Chưa ghi nhận kết quả Gradle Sync, build hoặc chạy thiết bị trong tài liệu này. Việc rà soát ban đầu mới kiểm tra mã nguồn, chưa chạy Gradle vì môi trường rà soát chưa có Java.
 
 Kế hoạch chi tiết: [docs/implementation-plan.md](docs/implementation-plan.md).
 
+Bộ bàn giao thiết kế: [docs/design/README.md](docs/design/README.md), gồm đầy đủ ảnh trạng thái, thông số, hành vi, dữ liệu và assets. Thiết kế đã chốt trên [Figma — T8 · Final UI UX](https://www.figma.com/design/vo0lZ1oZ1qaZWT8BQUBAiR/Mobile?node-id=43-7).
+
 ## Phạm vi dự kiến
 
-- Vẽ toàn bộ sơ đồ trên một Canvas: 180 đối tượng, gồm 90 ghế thường, 54 VIP và 36 ghế đôi.
+- Vẽ toàn bộ sơ đồ trên một Canvas: 180 đối tượng, gồm 72 ghế thường, 90 VIP và 18 ghế đôi; tổng 198 chỗ ngồi.
 - Chia khu, có nhãn và hai lối đi dọc thẳng hàng; mỗi ghế đôi là một đối tượng chứa hai chỗ ngồi.
+- Khung tham chiếu Vùng trung tâm bao 24 ghế E07–H12, thu phóng cùng sơ đồ và không thay đổi giá/trạng thái ghế.
 - Phân biệt trống, đang chọn, đã đặt và bị khóa.
 - Pan có giới hạn, pinch-to-zoom quanh tâm hai ngón và chọn ghế chính xác sau Pan/Zoom.
 - Legend, bộ lọc loại/trạng thái, thông báo không có kết quả và Reset View có chuyển động.
@@ -101,22 +104,35 @@ Các biện pháp này sẽ được xác minh khi triển khai; hiện chưa c�
 
 ## Thiết kế, kiểm thử và video
 
-- Figma: chưa tạo; dự kiến thiết kế giao diện sáng, nhấn indigo trước khi triển khai UI.
+- Figma: đã chốt T8, nền ivory và nhấn burgundy, poster 06 của Spider-Man: Brand New Day; ghế VIP dùng hướng C / Huy hiệu, số lớn và tựa bo mềm. Có trạng thái dọc/ngang, Sheet, lọc, không kết quả, focus, chú thích và phản hồi ghế không khả dụng.
+- Bản lưu trong repo: [35 ảnh và chỉ mục node](docs/design/screen-index.md), [thông số UI](docs/design/ui-spec.md), [hành vi](docs/design/interaction-spec.md), [dữ liệu](docs/design/data-contract.md), [tokens](docs/design/tokens.json) và [assets/nguồn](design-assets/sources.md).
+- Prototype minh họa các nhánh chính; pan/zoom, hit-testing và khôi phục trạng thái vẫn cần triển khai và kiểm thử Android.
 - Kiểm thử: danh sách trường hợp và tiêu chí nghiệm thu nằm trong kế hoạch; chưa có kết quả chạy được ghi nhận.
 - Video: chưa quay; sẽ bổ sung link video 1–5 phút, thể hiện đủ các chức năng bắt buộc.
 
+Ảnh dưới đây là **thiết kế Figma**, chưa phải ảnh chụp ứng dụng:
+
+<img src="docs/design/screens/portrait/p02-two-selected.png" width="360" alt="Thiết kế T8: sơ đồ rạp và Bottom Sheet hình vé, chọn G14 và G15">
+
 ## Nhật ký sử dụng AI Agent
 
-**Công cụ:** Codex — **mô hình:** GPT-6.1-Sol — **nền tảng hỗ trợ:** Linux. Nhật ký được tổng hợp theo ngày và nhóm nhiệm vụ.
+**Công cụ:** Codex (mô hình GPT-6.1-Sol, nền tảng hỗ trợ: Linux) và Antigravity (mô hình Gemini 4 Hydrogen). Nhật ký được tổng hợp theo ngày và nhóm nhiệm vụ.
 
-AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo phương án kỹ thuật, rà soát cấu hình và soạn thảo tài liệu. Sinh viên lựa chọn đề tài, quyết định công nghệ, khởi tạo repository, góp ý và điều chỉnh phương án theo phạm vi bài làm. Tại thời điểm ghi nhật ký, AI chưa tạo mã chức năng cho ứng dụng; việc rà soát repository mới thực hiện ở mức mã nguồn và cấu hình, chưa xác nhận kết quả build hoặc chạy trên thiết bị.
+AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo phương án kỹ thuật, rà soát cấu hình, xây dựng phương án thiết kế Figma và soạn thảo tài liệu. Sinh viên lựa chọn đề tài, quyết định công nghệ, khởi tạo repository, lựa chọn phương án T8 và poster, đồng thời phản hồi để điều chỉnh bố cục, màu sắc và tương tác. AI thực hiện dựng/chỉnh các frame theo phản hồi và chuẩn bị bộ bàn giao. Tại thời điểm ghi nhật ký, AI chưa tạo mã chức năng cho ứng dụng; chưa xác nhận kết quả build hoặc chạy trên thiết bị.
 
 | Công cụ, phiên bản, nền tảng | Thời gian truy cập | Tóm tắt prompt | Mục đích sử dụng | Nội dung AI tạo | Nội dung sinh viên tự thực hiện, chỉnh sửa và kiểm chứng |
 |---|---|---|---|---|---|
-| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ phân tích đề giữa kỳ, và xác định các yêu cầu cần đáp ứng. | Tổng hợp yêu cầu, xác định mức độ ưu tiên và tiêu chí nghiệm thu | Bảng phân tích yêu cầu, gợi ý quy mô đối tượng, danh sách chức năng và hồ sơ cần chuẩn bị | Sinh viên lựa chọn đề tài sơ đồ rạp phim và xác định phạm vi bài làm. Các tiêu chí được dùng làm cơ sở lập kế hoạch. |
-| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ lập kế hoạch thực hiện trong bốn ngày, gồm thiết kế, lập trình, kiểm thử và tài liệu | Phân chia công việc và xây dựng tiêu chí hoàn thành cho từng giai đoạn | Bản dự thảo kế hoạch, cấu trúc thư mục, phương án quản lý dữ liệu và trạng thái, danh sách kiểm thử | Sinh viên xác định thời lượng bốn ngày, yêu cầu ưu tiên thiết lập repository trước thiết kế và đề xuất cấu trúc nhật ký AI. Kế hoạch được chỉnh theo các yêu cầu này; thời lượng và phương án UI vẫn cần đánh giá khi triển khai. |
-| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Điều chỉnh bố cục ghế đôi, chuẩn bị tổ hợp lọc không có kết quả và sửa tên cột nhật ký | Hoàn thiện thiết kế dữ liệu và trường hợp kiểm thử | Phương án tổ hợp của ghế; công thức chiều rộng khối ghế; tổ hợp Ghế đôi + Bị khóa trả về 0; schema nhật ký cập nhật | Sinh viên đề xuất yêu cầu căn thẳng hai lối đi, bổ sung ca lọc rỗng. AI kiểm tra số lượng và chiều rộng bằng script; bố cục mới ở mức thiết kế. |
-| Codex, GPT-6.1-Sol, Linux | 23/11/2026 | Hỗ trợ soạn README và kế hoạch dành cho repository; chuẩn hóa nhật ký AI | Tổ chức tài liệu theo yêu cầu nộp bài | Dự thảo README.md và docs/implementation-plan.md; bảng nhật ký AI được tổng hợp. | Sinh viên tự thực hiện setup repo, tạo dự án Android và điều chỉnh lại nhật ký AI. |
+| Codex, GPT-6.1-Sol | 23/11/2026 | Hỗ trợ phân tích đề giữa kỳ, và xác định các yêu cầu cần đáp ứng. | Tổng hợp yêu cầu, xác định mức độ ưu tiên và tiêu chí nghiệm thu | Bảng phân tích yêu cầu, gợi ý quy mô đối tượng, danh sách chức năng và hồ sơ cần chuẩn bị | Sinh viên lựa chọn đề tài sơ đồ rạp phim và xác định phạm vi bài làm. Các tiêu chí được dùng làm cơ sở lập kế hoạch. |
+| Codex, GPT-6.1-Sol | 23/11/2026 | Hỗ trợ lập kế hoạch thực hiện trong bốn ngày, gồm thiết kế, lập trình, kiểm thử và tài liệu | Phân chia công việc và xây dựng tiêu chí hoàn thành cho từng giai đoạn | Bản dự thảo kế hoạch, cấu trúc thư mục, phương án quản lý dữ liệu và trạng thái, danh sách kiểm thử | Sinh viên xác định thời lượng bốn ngày, yêu cầu ưu tiên thiết lập repository trước thiết kế và đề xuất cấu trúc nhật ký AI. Kế hoạch được chỉnh theo các yêu cầu này; thời lượng và phương án UI vẫn cần đánh giá khi triển khai. |
+| Antigravity, Gemini 4 Hydrogen | 23/11/2026 | Kiểm tra kế hoạch thực hiện dựa trên đề thi PDF | Đối chiếu kế hoạch với yêu cầu và thang điểm đề thi | Báo cáo rà soát: chỉ ra lệch chiều rộng hàng ghế đôi, thiếu ca lọc 0 kết quả và rủi ro `focusSeat` bị Bottom Sheet che | Sinh viên tiếp nhận góp ý, chuyển các điểm cần sửa sang vòng thiết kế dữ liệu/UI và giữ linh hoạt phần nghiệp vụ khi code. |
+| Codex, GPT-6.1-Sol | 23/11/2026 | Điều chỉnh bố cục ghế đôi, chuẩn bị tổ hợp lọc không có kết quả và sửa tên cột nhật ký | Hoàn thiện thiết kế dữ liệu và trường hợp kiểm thử | Phương án tổ hợp của ghế; công thức chiều rộng khối ghế; tổ hợp Ghế đôi + Bị khóa trả về 0; schema nhật ký cập nhật | Sinh viên đề xuất yêu cầu căn thẳng hai lối đi, bổ sung ca lọc rỗng. AI kiểm tra số lượng và chiều rộng bằng script; bố cục mới ở mức thiết kế. |
+| Codex, GPT-6.1-Sol | 23/11/2026 | Hỗ trợ soạn README và kế hoạch dành cho repository; chuẩn hóa nhật ký AI | Tổ chức tài liệu theo yêu cầu nộp bài | Dự thảo README.md và docs/implementation-plan.md; bảng nhật ký AI được tổng hợp. | Sinh viên tự thực hiện setup repo, tạo dự án Android và điều chỉnh lại nhật ký AI. |
+| Codex, GPT-6.1-Sol | 23/11/2026 | Hỗ trợ khảo sát phương án giao diện rạp phim, so sánh các biến thể và tinh chỉnh theo phản hồi | Xác định hướng UI phù hợp với sơ đồ ghế và chủ đề phim | Các phương án Figma, biến thể màu/chữ, ảnh poster tham khảo và các lần điều chỉnh Canvas, màn hình cong, Sheet hình vé, góc bo và icon | Sinh viên so sánh các phương án, lựa chọn C/D1/T2 làm cơ sở qua từng vòng; yêu cầu bỏ card quanh Canvas, cải thiện bố cục ghế, độ nổi bật của chữ, hình vé và mũi tên. Tự điều chỉnh thêm về giao diện. |
+| Codex, GPT-6.1-Sol | 24/11/2026 | Từ mẫu gốc đã hiệu chỉnh, tách thành page riêng và bổ sung đầy đủ UI/UX | Hoàn thiện bộ trạng thái và hướng dẫn tương tác trước khi lập trình | Page T8 · Final UI UX: màn hình dọc/ngang, các trạng thái lựa chọn/lọc/không kết quả, Sheet, focus, chú thích, phản hồi; components, tokens và prototype các luồng chính | Sinh viên quyết định dùng bản gốc sử dụng. AI dựng các trạng thái mở rộng; mức độ phù hợp của toàn bộ bộ bàn giao tiếp tục được sinh viên xem xét và hiệu chỉnh thêm. |
+| Codex, GPT-6.1-Sol | 24/11/2026 | Chuẩn bị bộ bàn giao đầy đủ trong repo và cập nhật nhật ký AI; giữ thay đổi chưa commit để kiểm tra | Cung cấp tài liệu và assets cho bước triển khai | docs/design/: 35 ảnh xuất, chỉ mục node, đặc tả UI/hành vi/dữ liệu, tokens, snapshot và checklist; design-assets/: poster, SVG và fonts kèm nguồn; đồng bộ README và kế hoạch với giao diện | Sinh viên yêu cầu lưu đủ trạng thái thay vì chỉ ảnh đại diện, yêu cầu giải thích thay đổi và chưa commit. Bộ thay đổi được chuẩn bị để sinh viên kiểm tra. |
+| Codex, GPT-6.1-Sol | 24/11/2026 | Đối chiếu và chỉnh năm vấn đề thị giác/tương tác được phát hiện khi rà soát giao diện | Cải thiện nhận diện loại ghế, độ rõ của thao tác và độ chính xác của focus trước khi triển khai | Chỉnh component VIP và khấc ghế đôi; căn giữa nút xóa lọc, thêm khoảng thở; sửa tọa độ focus G14/G15; bổ sung nút Chú thích có liên kết; xuất lại 35 ảnh và cập nhật đặc tả, snapshot, manifests | Sinh viên trực tiếp rà soát bộ ảnh, chỉ ra năm vấn đề, mô tả tình huống zoom làm mất nhãn khu và đề xuất hướng khắc phục. AI kiểm tra cấu trúc Figma, thực hiện sửa và kiểm tra số đo/liên kết; sinh viên tiếp tục xem xét bản sửa. |
+| Codex, GPT-6.1-Sol | 24/11/2026 | Bổ sung bounding box để nhận diện khu ghế trung tâm | Hỗ trợ định hướng trên sơ đồ mà không che trạng thái ghế | Khung nét đứt nhẹ quanh E–H cột 07–12 trên 24 màn hình; ảnh xuất, metadata và đặc tả vẽ/hit-testing | Sinh viên đề xuất khoanh vùng trung tâm và yêu cầu bổ sung sau khi xem phương án. Sau đó kiểm tra box bao đúng 24 ghế, không bao ghế lân cận và nhãn không chồng lên ghế. |
+| Antigravity, Gemini 4 Hydrogen | 24/11/2026 | Rà soát thiết kế UI/UX, đặt câu hỏi đánh giá và kiểm tra lại bản sửa | Kiểm thử thị giác độc lập trước khi lập trình Android | Nhận xét về UI tốt, bộ 11 câu hỏi đánh giá UI và kết quả kiểm tra lại bản sửa | Sinh viên đối chiếu trên ảnh Figma, hiệu chỉnh lại các chi tiết nhỏ và kiểm tra lại từng màn hình sau sửa. |
 
 ### Nguyên tắc cập nhật
 

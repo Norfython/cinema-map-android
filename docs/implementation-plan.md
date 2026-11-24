@@ -49,7 +49,7 @@ Repository: `cinema-map-android`; tên app: `Cinema Map`; package đã khởi t�
 - [ ] Giữ dependency tối thiểu, dùng version catalog nếu template có sẵn; không thêm DI framework cho một màn hình.
 - [x] Đã tạo repository GitHub, nhánh `main`, có commit khởi tạo `bd3f9af`.
 - [ ] Sau mỗi phần việc hoàn thành, kiểm tra, commit và push; không cần GitFlow cho bài cá nhân.
-- [ ] Tạo README, checklist, nhật ký AI; cập nhật mỗi ngày.
+- [x] Đã có README, kế hoạch, checklist triển khai UI/UX và nhật ký AI; tiếp tục cập nhật theo công việc thực tế.
 - [ ] Nếu giảng viên cần repo public, kiểm tra quyền truy cập; nếu private, cấp đúng quyền theo hướng dẫn lớp.
 
 ### Cấu trúc dự kiến
@@ -101,64 +101,57 @@ cinema-map-android/
 
 `java/` là source root Android mặc định và vẫn chứa file Kotlin bình thường. Không cần tạo repository interface, use case hoặc module riêng khi chưa có nhu cầu.
 
-## 3. Thiết kế UI/UX: Figma trước phần giao diện, giới hạn trong một buổi
+## 3. Thiết kế UI/UX đã chốt — T8
 
-**Sau khi thiết lập repo và chạy được app khung, thiết kế Figma trước khi triển khai giao diện**, nhưng chỉ chốt màn hình, trạng thái và cách sử dụng. Không dành cả ngày xây design system hoặc prototype cầu kỳ. File Figma sẽ được tạo khi bắt đầu bước thiết kế; kế hoạch này chưa tạo file.
+Sinh viên đã lựa chọn T8. Page riêng [T8 · Final UI UX](https://www.figma.com/design/vo0lZ1oZ1qaZWT8BQUBAiR/Mobile?node-id=43-7) được hoàn thiện ngày 24/11/2026; giữ nguyên bản T8 gốc và các thử nghiệm. Đây là thiết kế, chưa phải giao diện Android đang chạy.
 
-### Hướng phong cách đề xuất
+Bộ bàn giao đầy đủ bắt đầu tại [docs/design/README.md](design/README.md). Không chỉ dùng ảnh đại diện trong README để triển khai.
 
-Chọn **giao diện sáng, gọn, nhấn màu indigo**: vùng ghế và chú thích dễ quan sát, thuận lợi quay video và phân biệt trạng thái.
+### Hướng phong cách đã chọn
 
-| Vai trò | Giá trị đề xuất |
-|---|---|
-| Nền ứng dụng | `#F8FAFC` |
-| Nền Canvas/Sheet | `#FFFFFF` |
-| Chữ chính / phụ | `#0F172A` / `#475569` |
-| Màu nhấn và ghế đang chọn | `#4338CA` |
-| Ghế trống | Nền trắng, viền `#64748B` |
-| Ghế đã đặt | Nền `#CBD5E1`, dấu gạch |
-| Ghế bị khóa | Nền `#E2E8F0`, ký hiệu khóa hoặc X |
-| VIP | Dải nhấn `#B45309` kèm nhãn, không thay màu trạng thái |
-| Khoảng cách UI | Hệ 4/8/12/16/24 dp |
-| Typography | Font hệ thống Android; nội dung 14–16 sp, tiêu đề 20–24 sp |
+- Ivory / burgundy: nền app #F5EFE7, giấy Sheet #FFFAF1, chữ chính #2B2630, chữ phụ #51464C, nhấn #B63A42, ghế chọn #BD353C.
+- Tinos cho tên phim và mã ghế; Roboto cho nội dung, thao tác và giá. Dùng [tokens](design/tokens.json) và [ui-spec](design/ui-spec.md), có kiểm tra dp/sp và font scale trên thiết bị.
+- Poster 06 của Spider-Man: Brand New Day; nguồn, SVG và fonts nằm trong [design-assets](../design-assets/sources.md).
+- Canvas nằm trực tiếp trên nền, màn hình cong theo mẫu C, 3 khối ghế và 2 lối đi thẳng, có nhãn phân khu.
+- Khung Vùng trung tâm bao E07–H12 bằng nét đứt màu accent, không tô nền; nhãn và khung đi cùng world transform, không nhận chạm. Tham chiếu tại [central-zone.json](design/central-zone.json).
+- Toàn bộ Bottom Sheet là vùng giấy vé, góc trên và khoét mép mượt, filmstrip và đường đục lỗ; không đặt phần lựa chọn vào card vé riêng.
+- Icon chevron/reset/back dạng vector đầu nét bo tròn; trạng thái ghế có ký hiệu bổ sung màu.
+- VIP chốt hướng C: tựa bo mềm, tay vịn gọn, đệm liền, vương miện và số lớn 14/13 Bold; áp dụng đồng nhất trên dọc/ngang, giữ nguyên bounds 32 × 32 và màu trạng thái.
 
-Màu chỉ là điểm khởi đầu: kiểm tra tương phản trên máy thật. Trạng thái có thêm viền/ký hiệu, tránh chỉ dựa vào màu. Loại ghế và trạng thái phải phân biệt được khi ghế VIP được chọn hoặc đã đặt.
+### Bố cục và trạng thái
 
-### Bố cục màn hình chính
+Frame dọc 430 × 950, ngang 950 × 430. Đây là kích thước tham chiếu Figma, không phải kích thước cố định của app.
 
-1. Thanh trên: tên phim giả lập, phòng chiếu, suất chiếu cố định.
-2. Hàng chip lọc ngắn: Tất cả / Thường / VIP / Đôi; bộ lọc trạng thái qua menu nhỏ.
-3. Legend nhỏ; có thể thu gọn hoặc mở xem, không che đáng kể bản đồ.
-4. Canvas chiếm vùng chính: màn hình chiếu ở trên, nhãn hàng, hai lối đi dọc.
-5. Nút Reset View có nhãn hoặc mô tả truy cập rõ.
-6. Bottom Sheet: thu gọn có số ghế và tổng tiền; mở rộng có danh sách cuộn, chạm để định vị, nút xóa từng mục.
+1. Header phim và suất chiếu demo; filter loại + menu trạng thái.
+2. Canvas: tiêu đề/số kết quả, màn hình cong, ghế/nhãn, Legend và Toàn cảnh.
+3. Sheet gọn: lựa chọn, số ghế/số chỗ và tổng tiền; rỗng có hướng dẫn.
+4. Sheet mở rộng: danh sách cuộn, xóa từng ID và định vị; giá tổng cố định.
+5. Chiều cao Sheet mở rộng tham chiếu khoảng 42% dọc và 44% ngang; điều chỉnh theo insets/kích thước thật để còn Canvas thao tác được.
 
-Trong chế độ ngang, giảm nội dung header và giới hạn chiều cao Sheet để vẫn thao tác được Canvas. Không khóa orientation. Khi fit toàn cảnh, nhãn ghế có thể nhỏ; khi zoom, mã ghế phải đọc được. Các nút UI ngoài Canvas có vùng chạm khoảng 48 dp.
+### Đầu ra đã lưu
 
-### Đầu ra Figma cần có
+- [x] Foundations, 4 component set, 15 màu semantic, 10 text style và thông số spacing/radius.
+- [x] 24 màn hình/trạng thái: chọn rỗng/một/nhiều, Sheet, loại/trạng thái lọc, không kết quả, focus, phản hồi, chú thích và dọc/ngang; gồm các frame Support.
+- [x] 4 overlay và 7 bảng tham chiếu/components; tổng 35 ảnh xuất kèm node ID/link/hash trong manifest.
+- [x] Prototype 4 flow chính, có danh sách cuộn và các nhánh lựa chọn đại diện.
+- [x] Đặc tả UI, [hành vi](design/interaction-spec.md), [dữ liệu](design/data-contract.md), snapshot và [checklist triển khai](design/implementation-checklist.md).
+- [ ] Triển khai và kiểm thử pan/zoom, hit-testing, đồng bộ state, giữ dữ liệu khi xoay trên Android.
 
-- [ ] Page `Foundations`: màu, chữ, spacing, mẫu ghế và Legend.
-- [ ] Page `Screens`: dọc mặc định; dọc đã chọn và mở Sheet; đang lọc; không có kết quả; ngang với Sheet mở.
-- [ ] Thể hiện empty state: “Chạm vào ghế trống để chọn”.
-- [ ] Thể hiện phản hồi ghế không khả dụng và cách xóa điều kiện lọc.
-- [ ] Ghi chú luồng: chọn → Sheet cập nhật → xóa → Canvas bỏ chọn; Reset chỉ đổi góc nhìn.
-- [ ] Lưu link Figma và ảnh xuất tham khảo trong tài liệu; không coi ảnh Figma là bằng chứng chức năng đã chạy.
-
-**Điểm dừng:** sau khoảng 2–3 giờ phải có đủ màn hình để lập trình. Nếu chậm, giảm độ bóng bẩy của mockup, giữ đủ trạng thái và chuyển sang Canvas.
+Prototype không mô phỏng mọi tổ hợp. Khi lập trình, tuân thủ đặc tả hành vi, không suy ra thiếu chức năng từ một hotspot chưa được nối. Chuyển trọng tâm sang Canvas và trạng thái; không tiếp tục mở rộng biến thể trang trí khi chưa có chức năng.
 
 ## 4. Hợp đồng dữ liệu và hành vi
 
 ### Dữ liệu sơ đồ
 
-- 12 hàng A–L, chia ba khối trái/giữa/phải với hai lối đi dọc cố định.
-- Hàng A–E: 5 × 18 = **90 ghế thường**; F–H: 3 × 18 = **54 ghế VIP**; I–L: 4 × 9 = **36 đối tượng ghế đôi**. Tổng **180 đối tượng**, tương ứng 216 chỗ ngồi.
-- Mỗi khối có 6 ghế đơn hoặc 3 ghế đôi trong một hàng; nhãn hàng dùng mã A01–H18 và I01–L09 tương ứng.
+- 11 hàng A–K, chia ba khối trái/giữa/phải với hai lối đi dọc cố định.
+- Hàng A–D: 4 × 18 = **72 ghế thường**; E–I: 5 × 18 = **90 ghế VIP**; J–K: 2 × 9 = **18 đối tượng ghế đôi**. Tổng **180 đối tượng**, tương ứng **198 chỗ ngồi**; đồng bộ với T8 final.
+- Mỗi khối có 6 ghế đơn hoặc 3 ghế đôi trong một hàng; nhãn hàng dùng mã A01–I18 và J01–K09 tương ứng.
 - Một ghế đôi có một ID, một vùng hit-test, một giá cho cả cặp; khi vẽ thể hiện hai chỗ liền nhau.
 - Hình học cố định theo world unit: ghế đơn rộng `w = 32`, khe ghế `g = 8`, ghế đôi rộng `2w + g = 72`; mỗi khối rộng `6w + 5g = 232`. Ba ghế đôi cũng chiếm `3 × 72 + 2 × 8 = 232`, nên không cần căn giữa riêng từng hàng.
 - Lề trái/phải 24; hai lối đi rộng 32. Ba khối có khoảng X `[24, 256]`, `[288, 520]`, `[552, 784]`; hai lối đi `[256, 288]` và `[520, 552]` xuyên suốt mọi hàng. World rộng 808. Không đặt ghế hoặc nhãn bên trong lối đi.
 - Trên Canvas vẽ nhãn phân khu “THƯỜNG”, “VIP”, “GHẾ ĐÔI” ở dải riêng phía trước từng nhóm hàng; thêm nhãn “TRÁI / GIỮA / PHẢI” nếu cần. Chừa khoảng dọc cho nhãn, không đè lên ghế hoặc lối đi.
 - Giá giả lập: thường 80.000đ, VIP 120.000đ, đôi 160.000đ/cặp. Tổng tiền dùng số nguyên, không dùng Float.
-- Trạng thái gốc sinh xác định: khóa A01–A06 và F01–F06 (12 đối tượng); đã đặt B01–B12, G01–G12, I01–I06, J01–J06 (36 đối tượng); 132 đối tượng còn lại trống. Không random lại khi xoay hoặc vẽ.
+- Trạng thái gốc sinh xác định: khóa A01–A06 và F01–F06 (12 đối tượng); đã đặt B01–B12, G01–G12, J01–J06, K01–K06 (36 đối tượng); 132 đối tượng còn lại trống. Không random lại khi xoay hoặc vẽ.
 - Cố ý không có ghế đôi bị khóa: tổ hợp **Loại = Ghế đôi AND Trạng thái = Bị khóa** luôn trả về 0 đối tượng. Đây là phân bố dữ liệu hợp lệ để kiểm thử, không hard-code nhánh trả kết quả rỗng trong bộ lọc. Ghế đôi vẫn có cả trạng thái trống và đã đặt; ghế thường/VIP vẫn có ghế khóa để đối chiếu.
 - Khi quay video: áp dụng tổ hợp trên → thấy “Không có kết quả” và chip điều kiện → xóa lọc → đủ 180 đối tượng xuất hiện trở lại; nếu đã chọn ghế thì lựa chọn vẫn giữ nguyên.
 - `Seat`: `id`, `row`, `number`, `type`, `baseStatus`, `priceVnd`, `bounds`.
@@ -217,14 +210,16 @@ Khi tâm hai ngón di chuyển, dùng focus trước/sau tương ứng. Khi tớ
 
 Mỗi khối dưới đây có đầu ra kiểm tra được. Khung giờ chỉ là phân bổ thời lượng, không phải lịch sử đã thực hiện.
 
+Cập nhật 24/11: bộ thiết kế T8 và tài liệu bàn giao đã hoàn thành, phần lập trình vẫn chưa triển khai. Các ngày 23–26/11 là lịch dự kiến ban đầu; không đánh dấu nhiệm vụ lập trình đã xong hoặc tạo commit hồi tố để khớp lịch.
+
 ### Ngày 1 — 23/11: thiết lập repo, thiết kế và dựng sơ đồ tĩnh (7–8 giờ)
 
 **Buổi đầu — khoảng 4 giờ**
 
 - [ ] Hoàn tất kiểm tra setup đã có theo mục 2: `.gitignore`, README, Gradle Wrapper; xác nhận app khung build/chạy được bên Windows. Không tạo lại repository hoặc commit khởi tạo.
 - [ ] Đọc lại đề, chốt phạm vi 180 ghế và đánh dấu yêu cầu trong checklist.
-- [ ] Thiết kế các frame Figma ở mục 3, kiểm tra luồng chọn/lọc/Sheet và màn hình ngang.
-- [ ] Xuất ảnh, ghi link và quyết định thiết kế vào `docs/design/README.md`.
+- [x] Đã hoàn thiện bộ frame T8 ở mục 3 ngày 24/11; kiểm tra thiết kế/prototype, chưa kiểm thử chức năng Android.
+- [x] Đã xuất đủ 35 ảnh và lưu link, đặc tả, tokens, dữ liệu và assets tại `docs/design/README.md`.
 
 **Buổi sau — khoảng 3–4 giờ**
 
@@ -261,7 +256,7 @@ Mỗi khối dưới đây có đầu ra kiểm tra được. Khung giờ chỉ 
 - [ ] Thêm Material Bottom Sheet và RecyclerView qua `SelectedSeatAdapter`.
 - [ ] Thu gọn: số đối tượng, số chỗ nếu có ghế đôi, tổng tiền; không có lựa chọn hiển thị hướng dẫn.
 - [ ] Mở rộng: danh sách cuộn, tên/loại/giá, xóa từng mục, chạm để focus.
-- [ ] Giới hạn Sheet khoảng 55–60% chiều cao dọc và 40–45% ngang; xác nhận còn Canvas thao tác được.
+- [ ] Triển khai Sheet theo T8: mở rộng khoảng 42% chiều cao dọc và 44% ngang ở frame tham chiếu; kiểm tra insets/kích thước thật để Canvas vẫn thao tác được.
 - [ ] Kiểm tra đồng bộ hai chiều và không trùng mục.
 
 **Buổi sau — khoảng 3–4 giờ**
@@ -301,7 +296,7 @@ Mỗi khối dưới đây có đầu ra kiểm tra được. Khung giờ chỉ 
 
 | Tệp | Các khẳng định cần có |
 |---|---|
-| `MockCinemaDataTest` | 180 ID duy nhất; 90 thường/54 VIP/36 đôi; 12 khóa/36 đã đặt/132 trống; bounds không chồng và nằm trong sơ đồ; ba khối rộng bằng nhau ở hàng đơn/đôi, hai lối đi không bị chiếm; dữ liệu sinh lại giống nhau |
+| `MockCinemaDataTest` | 180 ID duy nhất; 72 thường/90 VIP/18 đôi; 12 khóa/36 đã đặt/132 trống; bounds không chồng và nằm trong sơ đồ; ba khối rộng bằng nhau ở hàng đơn/đôi, hai lối đi không bị chiếm; dữ liệu sinh lại giống nhau |
 | `ViewportTransformTest` | Round-trip sai số < 0,001 world unit; giữ anchor khi không clamp biên; min/max scale; căn giữa map nhỏ; clamp map lớn; đổi viewport vẫn hợp lệ |
 | `SeatHitTesterTest` | Tâm ghế đúng ID; lối đi null; biên/góc bo đúng hình; ghế đôi một ID; chạm sau screenToWorld cho đúng ghế |
 | `CinemaViewModelTest` | Toggle đảo lựa chọn; ghế khóa/đã đặt không chọn; Set không trùng; tổng tiền đúng; lọc không mất chọn; Ghế đôi + Bị khóa trả 0, xóa lọc trả 180; remove khi bị lọc; khôi phục ID/filter |
