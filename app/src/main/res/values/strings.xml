@@ -1,3 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Cinema Map</string>
+  <string name="app_name">CinemaMap</string>
+  <string name="brand">PICTURE HOUSE</string>
+  <string name="film">Spider-Man:\nBrand New Day</string>
+  <string name="showtime">23.11 · 19:30 / Phòng 03</string>
+  <string name="poster_description">Poster Spider-Man: Brand New Day</string>
+  <string name="map_title">Sơ đồ phòng 03</string>
+  <string name="map_count">2D · 180 vị trí</string>
+  <string name="legend">□ Trống   ■ Đang chọn   ▰ Đã đặt   × Khóa</string>
+  <string name="legend_button">ⓘ Chú thích</string>
+  <string name="reset">↶ Toàn cảnh</string>
+  <string name="static_hint">Sơ đồ tĩnh · tương tác sẽ có ở chặng sau</string>
+  <string name="selection_title">LỰA CHỌN CỦA BẠN</string>
+  <string name="empty_selection">Chưa chọn ghế</string>
+  <string name="empty_hint">Chạm ghế trống để bắt đầu</string>
+  <string name="total_label">Tổng tạm tính\nChưa có lựa chọn</string>
+  <string name="zero_total">0đ</string>
+  <string name="map_description">Sơ đồ 180 ghế: 72 thường, 90 VIP, 18 đôi. 132 trống, 36 đã đặt, 12 khóa.</string>
+  <string name="screen_label">MÀN HÌNH CHIẾU</string>
+  <string name="standard_label">THƯỜNG</string>
+  <string name="couple_label">GHẾ ĐÔI</string>
+  <string name="central_label">Vùng trung tâm</string>
+  <string name="all_filter">Tất cả</string>
+  <string name="standard_filter">Thường</string>
+  <string name="vip_filter">VIP</string>
+  <string name="couple_filter">Đôi</string>
+  <string name="status_filter">Trạng thái ⌄</string>
 </resources>

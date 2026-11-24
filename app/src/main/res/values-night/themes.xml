@@ -1,7 +1,1 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CinemaMap" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
-</resources>
+<resources><style name="Base.Theme.CinemaMap" parent="Theme.Material3.Light.NoActionBar"><item name="colorPrimary">@color/wine</item><item name="android:fontFamily">@font/roboto</item><item name="android:colorBackground">@color/canvas</item><item name="android:windowLightStatusBar">true</item><item name="android:windowActionModeOverlay">true</item></style><style name="Theme.CinemaMap" parent="Base.Theme.CinemaMap"/></resources>
