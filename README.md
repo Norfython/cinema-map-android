@@ -11,7 +11,8 @@ Repository: [Norfython/cinema-map-android](https://github.com/Norfython/cinema-m
 - Đã triển khai sơ đồ tĩnh ngày 1: một Canvas, 180 đối tượng / 198 chỗ, hai lối đi, khung trung tâm 24 ghế và dữ liệu xác định.
 - Giao diện XML dùng View Binding, fonts/ảnh local, nền sáng ivory/burgundy, tổng tiền ban đầu 0đ; có bố cục dọc và ngang.
 - Đã có pan giới hạn, pinch quanh tâm hai ngón, chọn/bỏ chọn sau biến đổi, Reset có animation và Bottom Sheet hình vé với danh sách cuộn, xóa/focus và tổng tiền đồng bộ.
-- Bộ lọc UI, popup chú thích và khôi phục qua SavedStateHandle đầy đủ thuộc chặng tiếp theo. Chip lọc và Chú thích hiện chưa nối nghiệp vụ.
+- Đã nối bộ lọc loại/trạng thái kết hợp AND, xóa lọc, kết quả rỗng, chỉ báo lựa chọn ngoài lọc và hộp Chú thích. Lựa chọn, bộ lọc và Sheet được lưu qua SavedStateHandle; vị trí cuộn danh sách được lưu theo Activity.
+- Kiểm chứng lọc, xoay và khôi phục: [kết quả và hướng dẫn thử](docs/testing/filters-restoration/README.md).
 - Kiểm chứng tương tác: [kết quả và hướng dẫn thử](docs/testing/interaction/README.md).
 - Kiểm tra ngày 24/11/2026: `testDebugUnitTest`, `lintDebug`, `assembleDebug` thành công; 5 unit tests, 0 lỗi lint, 6 cảnh báo (phiên bản dependencies, icon template, gợi ý KTX). Đã cài/chạy và xem dọc/ngang trên Pixel 5 API 30 (Android 11).
 
