@@ -6,8 +6,16 @@ class TicketDrawable(private val density: Float, private val landscape: Boolean 
  private val paint=Paint(Paint.ANTI_ALIAS_FLAG)
  private val outline=Path()
  private val rect=RectF()
+ private var visibleHeight = 0
+ private fun paperHeight() = if (visibleHeight > 0) minOf(visibleHeight,bounds.height()).toFloat() else bounds.height().toFloat()
+ fun setVisibleHeight(height: Int) {
+  if (visibleHeight == height) return
+  visibleHeight=height
+  onBoundsChange(bounds)
+  invalidateSelf()
+ }
  override fun onBoundsChange(bounds: Rect) {
-  val w=bounds.width().toFloat(); val h=bounds.height().toFloat(); val d=density
+  val w=bounds.width().toFloat(); val h=paperHeight(); val d=density
   rect.set(0f,0f,w,if (landscape) h else h+20*d)
   outline.reset(); outline.fillType=Path.FillType.EVEN_ODD
   outline.addRoundRect(rect,20*d,20*d,Path.Direction.CW)
@@ -16,7 +24,7 @@ class TicketDrawable(private val density: Float, private val landscape: Boolean 
   outline.addCircle(w,notchY,12*d,Path.Direction.CW)
  }
  override fun draw(canvas: Canvas) {
-  val d=density; val w=bounds.width().toFloat(); val h=bounds.height().toFloat()
+  val d=density; val w=bounds.width().toFloat(); val h=paperHeight()
   paint.color=0xFFFFFAF1.toInt(); paint.style=Paint.Style.FILL; canvas.drawPath(outline,paint)
   canvas.save(); canvas.clipPath(outline)
   paint.color=0xFFB48688.toInt(); canvas.drawRect(0f,0f,7*d,h,paint); canvas.drawRect(w-7*d,0f,w,h,paint)

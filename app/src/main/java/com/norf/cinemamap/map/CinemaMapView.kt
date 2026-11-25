@@ -7,7 +7,11 @@ import android.view.View
 import androidx.core.content.res.ResourcesCompat
 import com.norf.cinemamap.R
 import com.norf.cinemamap.model.*
-import kotlin.math.min
+import android.animation.ValueAnimator
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.ViewConfiguration
+import kotlin.math.hypot
 
 /** One world transform for seats, screen, row labels and the central guide. */
 class CinemaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
@@ -21,21 +25,116 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
  private var filter = SeatFilter()
  private var focus: String? = null
  private var zone: WorldRect? = null
- private var scale = 1f
- private var dx = 0f
- private var dy = 0f
+ private val transform = ViewportTransform(MapGeometry.worldBounds)
+ private var hitTester = SeatHitTester(emptyList())
+ private var animator: ValueAnimator? = null
+ private var obscuredBottom = 0
+ private var pointerId = -1
+ private var downX = 0f
+ private var downY = 0f
+ private var lastX = 0f
+ private var lastY = 0f
+ private var dragged = false
+ private var multiTouch = false
+ private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+ private var previousFocusX = 0f
+ private var previousFocusY = 0f
+ private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+  override fun onScaleBegin(detector: ScaleGestureDetector): Boolean { multiTouch=true; previousFocusX=detector.focusX; previousFocusY=detector.focusY; return true }
+  override fun onScale(detector: ScaleGestureDetector): Boolean {
+   transform.zoomTo(transform.state.scale*detector.scaleFactor,detector.focusX,detector.focusY,previousFocusX,previousFocusY)
+   previousFocusX=detector.focusX; previousFocusY=detector.focusY
+   invalidate(); return true
+  }
+ })
  var onSeatTap: ((String) -> Unit)? = null
  var onUnavailableSeatTap: ((String, SeatStatus) -> Unit)? = null
  fun render(seats: List<Seat>, selectedIds: Set<String> = emptySet(), filter: SeatFilter = SeatFilter(), focusedSeatId: String? = null) {
-  this.seats=seats.toList(); selected=selectedIds.toSet(); this.filter=filter; focus=focusedSeatId
-  zone=if(seats.isEmpty()) null else MapGeometry.centralZoneBounds(seats)
+  if (this.seats != seats) {
+   this.seats=seats.toList()
+   hitTester=SeatHitTester(this.seats)
+   zone=if(seats.isEmpty()) null else MapGeometry.centralZoneBounds(seats)
+  }
+  selected=selectedIds.toSet(); this.filter=filter
+  if(focusedSeatId==null) { focus=null; removeCallbacks(clearFocus) }
   invalidate()
  }
- override fun onSizeChanged(w: Int,h: Int,oldw: Int,oldh: Int) {
-  scale=min((w-paddingLeft-paddingRight)/808f,(h-paddingTop-paddingBottom)/624f).coerceAtLeast(0.001f)
-  dx=paddingLeft+(w-paddingLeft-paddingRight-808f*scale)/2
-  dy=paddingTop+(h-paddingTop-paddingBottom-624f*scale)/2
+ override fun onSizeChanged(w: Int,h: Int,oldw: Int,oldh: Int) { updateViewport(true) }
+ private fun updateViewport(reset: Boolean) {
+  val bottom=height-paddingBottom-obscuredBottom
+  if(width>paddingLeft+paddingRight && bottom>paddingTop) {
+   animator?.cancel()
+   transform.setViewport(WorldRect(paddingLeft.toFloat(),paddingTop.toFloat(),(width-paddingRight).toFloat(),bottom.toFloat()),reset)
+   invalidate()
+  }
  }
+ fun setObscuredBottom(pixels: Int) {
+  val next=pixels.coerceIn(0,(height-paddingTop-paddingBottom-1).coerceAtLeast(0))
+  if(next!=obscuredBottom) { obscuredBottom=next; updateViewport(false) }
+ }
+ fun resetView(animated: Boolean = true) { animateTo(transform.fitState(),animated) }
+ private val clearFocus = Runnable { focus=null; invalidate() }
+ fun focusSeat(id: String,animated: Boolean = true) {
+  val seat=seats.firstOrNull { it.id==id } ?: return
+  focus=id; removeCallbacks(clearFocus); postDelayed(clearFocus,1800)
+  animateTo(transform.revealState(seat.bounds),animated)
+ }
+ private fun animateTo(target: ViewportState,animated: Boolean) {
+  animator?.cancel()
+  if(!animated) { transform.setState(target); invalidate(); return }
+  val from=transform.state
+  animator=ValueAnimator.ofFloat(0f,1f).apply {
+   duration=280
+   addUpdateListener { value ->
+    val f=value.animatedValue as Float
+    transform.setState(ViewportState(from.scale+(target.scale-from.scale)*f,from.offsetX+(target.offsetX-from.offsetX)*f,from.offsetY+(target.offsetY-from.offsetY)*f))
+    invalidate()
+   }
+   start()
+  }
+ }
+ override fun onTouchEvent(event: MotionEvent): Boolean {
+  if(event.actionMasked==MotionEvent.ACTION_DOWN) {
+   animator?.cancel(); pointerId=event.getPointerId(0)
+   downX=event.x; downY=event.y; lastX=event.x; lastY=event.y
+   dragged=false; multiTouch=false
+   parent?.requestDisallowInterceptTouchEvent(true)
+  }
+  scaleDetector.onTouchEvent(event)
+  when(event.actionMasked) {
+   MotionEvent.ACTION_POINTER_DOWN -> multiTouch=true
+   MotionEvent.ACTION_MOVE -> {
+    val index=event.findPointerIndex(pointerId)
+    if(index>=0) {
+     val x=event.getX(index); val y=event.getY(index)
+     if(!dragged && hypot(x-downX,y-downY)>touchSlop) dragged=true
+     if(dragged && !scaleDetector.isInProgress) transform.panBy(x-lastX,y-lastY)
+     lastX=x; lastY=y; invalidate()
+    }
+   }
+   MotionEvent.ACTION_POINTER_UP -> {
+    if(event.getPointerId(event.actionIndex)==pointerId) {
+     val index=if(event.actionIndex==0) 1 else 0
+     pointerId=event.getPointerId(index); lastX=event.getX(index); lastY=event.getY(index)
+    }
+   }
+   MotionEvent.ACTION_UP -> {
+    if(!dragged && !multiTouch) {
+     performClick()
+     val world=transform.screenToWorld(event.x,event.y)
+     hitTester.hitTest(world.x,world.y)?.let { seat ->
+      if(seat.baseStatus!=SeatStatus.AVAILABLE) onUnavailableSeatTap?.invoke(seat.id,seat.baseStatus)
+      else if(seat.id in selected || filter.matches(seat)) onSeatTap?.invoke(seat.id)
+     }
+    }
+    pointerId=-1; parent?.requestDisallowInterceptTouchEvent(false)
+   }
+   MotionEvent.ACTION_CANCEL -> { dragged=true; multiTouch=true; pointerId=-1; parent?.requestDisallowInterceptTouchEvent(false) }
+  }
+  return true
+ }
+ override fun performClick(): Boolean { super.performClick(); return true }
+ override fun onDetachedFromWindow() { animator?.cancel(); removeCallbacks(clearFocus); super.onDetachedFromWindow() }
  private fun text(c: Canvas, value: String,x: Float,y: Float,size: Float,color: Int=INK,heavy: Boolean=false) {
   paint.style=Paint.Style.FILL; paint.color=color; paint.textSize=size; paint.typeface=if(heavy) bold else regular
   paint.textAlign=Paint.Align.CENTER; c.drawText(value,x,y,paint)
@@ -46,8 +145,9 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
  }
  override fun onDraw(canvas: Canvas) {
   super.onDraw(canvas)
-  canvas.save(); canvas.clipRect(paddingLeft,paddingTop,width-paddingRight,height-paddingBottom)
-  canvas.translate(dx,dy); canvas.scale(scale,scale)
+  canvas.save(); canvas.clipRect(paddingLeft,paddingTop,width-paddingRight,height-paddingBottom-obscuredBottom)
+  val state=transform.state
+  canvas.translate(state.offsetX,state.offsetY); canvas.scale(state.scale,state.scale)
   path.reset(); path.moveTo(92f,66f); path.cubicTo(104f,12f,140f,20f,184f,20f); path.lineTo(624f,20f); path.cubicTo(668f,20f,704f,12f,716f,66f)
   paint.color=ACCENT; paint.style=Paint.Style.STROKE; paint.strokeWidth=2f; canvas.drawPath(path,paint)
   text(canvas,context.getString(R.string.screen_label),404f,91f,18f)

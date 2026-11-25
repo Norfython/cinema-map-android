@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:id="@+id/screenContent">
     <TextView android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center" android:text="@string/brand" android:letterSpacing="0.18" android:textColor="@color/ink" android:textStyle="bold" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
       <ImageView android:layout_width="54dp" android:layout_height="80dp" android:src="@drawable/poster" android:scaleType="centerCrop" android:contentDescription="@string/poster_description" />
@@ -26,16 +26,7 @@
       <TextView android:id="@+id/legendButton" android:layout_width="96dp" android:layout_height="48dp" android:gravity="center" android:text="@string/legend_button" android:textColor="@color/wine" android:textSize="12sp" />
     </LinearLayout>
     <TextView android:id="@+id/resetView" android:layout_width="match_parent" android:layout_height="48dp" android:paddingHorizontal="24dp" android:gravity="end|center_vertical" android:text="@string/reset" android:textColor="@color/wine" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/static_hint" android:textSize="11sp" android:paddingBottom="12dp" android:textColor="@color/ink" />
-    <LinearLayout android:id="@+id/selectionSheet" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:background="@drawable/ticket_paper" android:orientation="vertical" android:baselineAligned="false">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/selection_title" android:textColor="@color/wine" android:textSize="11sp" android:letterSpacing="0.08" />
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/empty_selection" android:fontFamily="@font/tinos_bold" android:textSize="28sp" android:textColor="@color/wine" />
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/empty_hint" android:textSize="12sp" android:textColor="@color/ink" />
-      <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="12dp" android:background="@color/border" />
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:baselineAligned="false">
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/total_label" android:textSize="12sp" android:textColor="@color/ink" />
-        <TextView android:id="@+id/totalPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero_total" android:textColor="@color/wine" android:textSize="30sp" android:textStyle="bold" />
-      </LinearLayout>
-    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/gesture_hint" android:textSize="11sp" android:paddingBottom="12dp" android:textColor="@color/ink" />
   </LinearLayout>
+  <include layout="@layout/view_selection_sheet" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

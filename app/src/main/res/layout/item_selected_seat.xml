@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+<TextView android:id="@+id/seatDetails" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:textColor="@color/ink" android:textSize="14sp"/>
+<TextView android:id="@+id/removeSeat" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="@string/clear_icon" android:textColor="@color/wine" android:textSize="24sp"/>
+</LinearLayout>

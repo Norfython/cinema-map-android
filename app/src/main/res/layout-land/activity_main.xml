@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/screenContent">
     <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
       <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="20dp" android:src="@drawable/ic_back" android:importantForAccessibility="no" />
       <ImageView android:layout_width="32dp" android:layout_height="48dp" android:src="@drawable/poster" android:scaleType="centerCrop" android:contentDescription="@string/poster_description" />
@@ -29,17 +29,6 @@
       <TextView android:id="@+id/resetView" android:layout_width="108dp" android:layout_height="48dp" android:gravity="center" android:text="@string/reset" android:textColor="@color/wine" android:textSize="12sp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
       <com.norf.cinemamap.map.CinemaMapView android:id="@+id/cinemaMap" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginHorizontal="12dp" android:contentDescription="@string/map_description" app:layout_constraintStart_toEndOf="@id/landscapeLegend" app:layout_constraintEnd_toStartOf="@id/resetView" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <LinearLayout android:id="@+id/selectionSheet" android:layout_width="match_parent" android:layout_height="84dp" android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="20dp" android:baselineAligned="false" android:background="@drawable/ticket_paper">
-      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/selection_title" android:textColor="@color/wine" android:textSize="11sp" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/empty_selection" android:textColor="@color/wine" android:fontFamily="@font/tinos_bold" android:textSize="25sp" />
-      </LinearLayout>
-      <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:paddingHorizontal="24dp" android:text="@string/empty_hint_landscape" android:textColor="@color/ink" android:textSize="11sp" />
-      <LinearLayout android:layout_width="160dp" android:layout_height="wrap_content" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_label_landscape" android:textColor="@color/ink" android:textSize="11sp" />
-        <TextView android:id="@+id/totalPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/zero_total" android:textColor="@color/wine" android:textSize="28sp" android:textStyle="bold" />
-      </LinearLayout>
-      <TextView android:layout_width="80dp" android:layout_height="48dp" android:gravity="center" android:text="@string/details_placeholder" android:textColor="@color/wine" android:alpha="0.45" android:textSize="12sp" />
-    </LinearLayout>
   </LinearLayout>
+  <include layout="@layout/view_selection_sheet" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
