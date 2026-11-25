@@ -30,6 +30,7 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
  private var hitTester = SeatHitTester(emptyList())
  private var animator: ValueAnimator? = null
  private var obscuredBottom = 0
+ private var overview = true
  private var pointerId = -1
  private var downX = 0f
  private var downY = 0f
@@ -60,7 +61,7 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
   if(focusedSeatId==null) { focus=null; removeCallbacks(clearFocus) }
   invalidate()
  }
- override fun onSizeChanged(w: Int,h: Int,oldw: Int,oldh: Int) { updateViewport(true) }
+ override fun onSizeChanged(w: Int,h: Int,oldw: Int,oldh: Int) { updateViewport(overview) }
  private fun updateViewport(reset: Boolean) {
   val bottom=height-paddingBottom-obscuredBottom
   if(width>paddingLeft+paddingRight && bottom>paddingTop) {
@@ -71,12 +72,13 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
  }
  fun setObscuredBottom(pixels: Int) {
   val next=pixels.coerceIn(0,(height-paddingTop-paddingBottom-1).coerceAtLeast(0))
-  if(next!=obscuredBottom) { obscuredBottom=next; updateViewport(false) }
+  if(next!=obscuredBottom) { obscuredBottom=next; updateViewport(overview) }
  }
- fun resetView(animated: Boolean = true) { animateTo(transform.fitState(),animated) }
+ fun resetView(animated: Boolean = true) { overview=true; animateTo(transform.fitState(),animated) }
  private val clearFocus = Runnable { focus=null; invalidate() }
  fun focusSeat(id: String,animated: Boolean = true) {
   val seat=seats.firstOrNull { it.id==id } ?: return
+  overview=false
   focus=id; removeCallbacks(clearFocus); postDelayed(clearFocus,1800)
   animateTo(transform.revealState(seat.bounds),animated)
  }
@@ -96,6 +98,7 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
  }
  override fun onTouchEvent(event: MotionEvent): Boolean {
   if(event.actionMasked==MotionEvent.ACTION_DOWN) {
+   overview=false
    animator?.cancel(); pointerId=event.getPointerId(0)
    downX=event.x; downY=event.y; lastX=event.x; lastY=event.y
    dragged=false; multiTouch=false

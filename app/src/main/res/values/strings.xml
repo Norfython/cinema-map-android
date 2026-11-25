@@ -45,4 +45,17 @@
   <string name="ticket_total_count">Tổng tạm tính\n%1$d ghế · %2$d chỗ</string>
   <string name="ticket_total_empty">Tổng tạm tính\nChưa có lựa chọn</string>
   <string name="film_eyebrow">SUẤT CHIẾU CỦA BẠN</string>
+    <string name="clear_filter">Xóa bộ lọc</string>
+    <string name="status_all_label">Tất cả trạng thái</string>
+    <string name="status_available_label">Trống</string>
+    <string name="status_booked_label">Đã đặt</string>
+    <string name="status_locked_label">Bị khóa</string>
+    <string name="filter_condition">%1$s · %2$s</string>
+    <string name="filter_results">%1$d ghế phù hợp · %2$s</string>
+    <string name="filter_empty">Không có ghế phù hợp\n%1$s</string>
+    <string name="selection_outside_filter">%1$d ghế đã chọn nằm ngoài bộ lọc</string>
+    <string name="map_result_count">2D · %1$d vị trí</string>
+    <string name="legend_title">Chú thích ghế</string>
+    <string name="legend_content">LOẠI GHẾ\nThường: 80.000đ / ghế\nVIP: 120.000đ / ghế\nĐôi: 160.000đ / cặp (2 chỗ)\n\nTRẠNG THÁI\n□ Trống: có thể chọn\nMắt Người Nhện trên nền đỏ: đang chọn\n− Đã đặt: không thể chọn\n× Bị khóa: không thể chọn\n\nVùng trung tâm: khung tham chiếu E–H, cột 07–12; không có giá riêng.</string>
+    <string name="close_legend">Đóng</string>
 </resources>
