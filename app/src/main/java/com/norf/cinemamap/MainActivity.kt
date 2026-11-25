@@ -61,13 +61,12 @@ class MainActivity : AppCompatActivity() {
    view.post { configureSheet() }
    insets
   }
-  findViewById<android.widget.TextView>(R.id.seatLegend)?.let { legend ->
-   val label=android.text.SpannableString(legend.text)
-   for ((symbol,color) in listOf('\u25A0' to 0xFFBD353C.toInt(),'\u25B0' to 0xFFD6C7BD.toInt())) {
-    val index=label.indexOf(symbol)
-    if(index>=0) label.setSpan(android.text.style.ForegroundColorSpan(color),index,index+1,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+  for ((id,color) in listOf(R.id.legendAvailable to 0xFFB7A399.toInt(),R.id.legendSelected to 0xFFBD353C.toInt(),R.id.legendBooked to 0xFFD6C7BD.toInt(),R.id.legendLocked to getColor(R.color.ink))) {
+   findViewById<android.widget.TextView>(id)?.let { label ->
+    val text=android.text.SpannableString(label.text)
+    text.setSpan(android.text.style.ForegroundColorSpan(color),0,1,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    label.text=text
    }
-   legend.text=label
   }
   sheet.root.background=TicketDrawable(resources.displayMetrics.density,landscape)
   behavior=BottomSheetBehavior.from(sheet.root)
@@ -89,7 +88,7 @@ class MainActivity : AppCompatActivity() {
   binding.resetView.setOnClickListener { binding.cinemaMap.resetView(true) }
   setupFilters()
   binding.legendButton.setOnClickListener {
-   legendDialog=MaterialAlertDialogBuilder(this).setBackground(getDrawable(R.drawable.legend_background)).setTitle(R.string.legend_title).setMessage(R.string.legend_content)
+   legendDialog=MaterialAlertDialogBuilder(this).setBackground(androidx.appcompat.content.res.AppCompatResources.getDrawable(this,R.drawable.legend_background)).setTitle(R.string.legend_title).setMessage(R.string.legend_content)
     .setPositiveButton(R.string.close_legend,null).create().also { dialog -> dialog.setCanceledOnTouchOutside(true); dialog.show() }
   }
   binding.cinemaMap.onSeatTap=model::toggleSeat
@@ -132,6 +131,7 @@ class MainActivity : AppCompatActivity() {
      sheet.totalPrice.text=formatVnd(state.totalVnd)
      sheet.clearSelection.visibility=if(hasSelection) View.VISIBLE else View.GONE
      sheet.sheetToggle.setText(if(state.sheetExpanded) R.string.collapse_sheet else R.string.details_placeholder)
+     sheet.sheetToggle.setCompoundDrawablesRelativeWithIntrinsicBounds(0,0,if(state.sheetExpanded) R.drawable.ic_chevron_down else R.drawable.ic_chevron_up,0)
      back.isEnabled=state.sheetExpanded
      if(state.focusRequest!=lastFocusRequest) {
       lastFocusRequest=state.focusRequest
@@ -177,7 +177,7 @@ class MainActivity : AppCompatActivity() {
    view.setBackgroundResource(if(active) R.drawable.chip_active_touch else R.drawable.chip_default_touch)
    view.setTextColor(if(active) android.graphics.Color.WHITE else getColor(R.color.ink))
   }
-  binding.filterStatus.text=statusLabel(state.filter.status)+" \u2304"
+  binding.filterStatus.text=statusLabel(state.filter.status)
   val active=state.filter!=SeatFilter()
   binding.filterFeedback.visibility=if(active) View.VISIBLE else View.GONE
   val condition=getString(R.string.filter_condition,typeLabel(state.filter.type),statusLabel(state.filter.status))
