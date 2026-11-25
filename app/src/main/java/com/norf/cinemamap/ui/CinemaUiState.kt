@@ -11,6 +11,7 @@ data class CinemaUiState(
  val sheetExpanded: Boolean = false,
  val focusRequest: Long = 0
 ) {
+ val matchingSeats get() = seats.filter { filter.matches(it) }
  val selectedSeats get() = seats.filter { it.id in selectedIds }
  val capacity get() = selectedSeats.sumOf { it.capacity }
  val totalVnd get() = selectedSeats.sumOf { it.priceVnd.toLong() }
