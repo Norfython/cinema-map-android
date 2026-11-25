@@ -1,4 +1,8 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
-<TextView android:id="@+id/seatDetails" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:textColor="@color/ink" android:textSize="14sp"/>
-<TextView android:id="@+id/removeSeat" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="@string/clear_icon" android:textColor="@color/wine" android:textSize="24sp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="62dp" android:layout_marginBottom="8dp" android:paddingStart="10dp" android:paddingEnd="0dp" android:background="@drawable/selected_row" android:gravity="center_vertical" android:orientation="horizontal" android:baselineAligned="false">
+<LinearLayout android:id="@+id/seatDetails" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical">
+<TextView android:id="@+id/seatCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/wine" android:textStyle="bold" android:textSize="14sp"/>
+<TextView android:id="@+id/seatType" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="11sp"/>
+</LinearLayout>
+<TextView android:id="@+id/seatPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="12sp"/>
+<TextView android:id="@+id/removeSeat" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="@string/clear_icon" android:textColor="@color/wine" android:textSize="20sp"/>
 </LinearLayout>

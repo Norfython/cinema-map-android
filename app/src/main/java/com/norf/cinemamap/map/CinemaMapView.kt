@@ -17,6 +17,7 @@ import kotlin.math.hypot
 class CinemaMapView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
  private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
  private val path = Path()
+ private val spiderEyes = requireNotNull(androidx.appcompat.content.res.AppCompatResources.getDrawable(context,R.drawable.ic_spider_eyes))
  private val dash = DashPathEffect(floatArrayOf(7f,5f),0f)
  private val regular = ResourcesCompat.getFont(context,R.font.roboto)
  private val bold = Typeface.create(regular,Typeface.BOLD)
@@ -176,24 +177,29 @@ class CinemaMapView @JvmOverloads constructor(context: Context, attrs: Attribute
   val chosen=s.id in selected
   val fill=when { chosen -> 0xFFBD353C.toInt(); s.baseStatus==SeatStatus.BOOKED -> 0xFFD6C7BD.toInt(); s.baseStatus==SeatStatus.LOCKED -> 0xFFEEE8E1.toInt(); else -> 0xFFFFFAF4.toInt() }
   val ink=if(chosen) Color.WHITE else INK
+  val border=if(chosen) fill else if(s.type==SeatType.VIP) WINE else OUTLINE
   round(c,2f,1f,w-2,29f,if(s.type==SeatType.VIP) 7f else 4f,fill)
-  round(c,2f,1f,w-2,29f,if(s.type==SeatType.VIP) 7f else 4f,OUTLINE,true)
+  round(c,2f,1f,w-2,29f,if(s.type==SeatType.VIP) 7f else 4f,border,true)
   round(c,1f,25f,w-1,31f,3f,fill)
-  round(c,1f,25f,w-1,31f,3f,OUTLINE,true)
+  round(c,1f,25f,w-1,31f,3f,border,true)
   if(s.type==SeatType.VIP) {
-   round(c,0.5f,18.5f,3.5f,29f,1f,OUTLINE); round(c,28.5f,18.5f,31.5f,29f,1f,OUTLINE)
-   path.reset(); path.moveTo(10f,7f); path.lineTo(9f,3f); path.lineTo(13f,5f); path.lineTo(16f,1f); path.lineTo(19f,5f); path.lineTo(23f,3f); path.lineTo(22f,7f); path.close()
+   round(c,0.5f,18.5f,3.5f,29f,1f,border); round(c,28.5f,18.5f,31.5f,29f,1f,border)
+   path.reset(); path.moveTo(11f,1.08333f); path.lineTo(13.5f,3.16667f); path.lineTo(16f,0.25f); path.lineTo(18.5f,3.16667f); path.lineTo(21f,1.08333f); path.lineTo(20.16667f,4.83333f); path.lineTo(11.83333f,4.83333f); path.close()
    paint.style=Paint.Style.FILL; paint.color=if(chosen) Color.WHITE else WINE; c.drawPath(path,paint)
+   c.drawRect(12f,5.2f,20f,5.8f,paint)
   }
   if(s.type==SeatType.COUPLE) { paint.color=OUTLINE; paint.strokeWidth=1.2f; c.drawLine(36f,1f,36f,3.2f,paint) }
   if(chosen) {
-   paint.color=Color.WHITE; paint.style=Paint.Style.FILL
-   path.reset(); path.moveTo(w/2-10,9f); path.lineTo(w/2-2,13f); path.quadTo(w/2-8,17f,w/2-10,9f)
-   path.moveTo(w/2+10,9f); path.lineTo(w/2+2,13f); path.quadTo(w/2+8,17f,w/2+10,9f)
-   c.drawPath(path,paint)
+   val eyeScale=if(s.type==SeatType.VIP) 0.5f else 1f
+   c.save()
+   c.translate(w/2-14f*eyeScale,if(s.type==SeatType.VIP) 6.25f else 0f)
+   c.scale(eyeScale,eyeScale)
+   spiderEyes.setBounds(0,0,28,22)
+   spiderEyes.draw(c)
+   c.restore()
   }
   val label=when { chosen -> s.number.toString(); s.baseStatus==SeatStatus.BOOKED -> "\u2013"; s.baseStatus==SeatStatus.LOCKED -> "\u00D7"; else -> s.number.toString() }
-  text(c,label,w/2,if(chosen) 26f else if(s.type==SeatType.VIP) 22f else 21f,if(chosen) 13f else if(s.type==SeatType.VIP) 14f else 13f,ink,s.type==SeatType.VIP)
+  text(c,label,w/2,if(chosen) 30f else if(s.type==SeatType.VIP) 22f else 21f,if(chosen) { if(s.type==SeatType.VIP) 13f else 10.667f } else if(s.type==SeatType.VIP) 14f else 13f,ink,s.type==SeatType.VIP)
   if(s.id==focus) round(c,-2.5f,-2.5f,w+2.5f,34.5f,6f,ACCENT,true)
  }
  companion object {

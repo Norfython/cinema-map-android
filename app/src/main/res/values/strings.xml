@@ -37,10 +37,12 @@
   <string name="collapse_sheet">Thu gọn ⌄</string>
   <string name="seat_booked">Ghế đã được đặt</string>
   <string name="seat_locked">Ghế đang bị khóa</string>
-  <string name="selection_count">%1$d ghế · %2$d chỗ</string>
-  <string name="seat_row">%1$s · %2$s · %3$s</string>
   <string name="remove_seat">Xóa ghế %1$s</string>
   <string name="standard_type">Thường</string>
   <string name="vip_type">VIP</string>
   <string name="couple_type">Đôi</string>
+  <string name="seat_type_focus">%1$s · Chạm để định vị</string>
+  <string name="ticket_total_count">Tổng tạm tính\n%1$d ghế · %2$d chỗ</string>
+  <string name="ticket_total_empty">Tổng tạm tính\nChưa có lựa chọn</string>
+  <string name="film_eyebrow">SUẤT CHIẾU CỦA BẠN</string>
 </resources>

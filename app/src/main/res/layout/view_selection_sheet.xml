@@ -1,4 +1,5 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/selectionSheet" android:layout_width="match_parent" android:layout_height="360dp" android:background="@drawable/ticket_paper" app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" app:behavior_hideable="false" app:behavior_peekHeight="190dp">
+<View android:layout_width="32dp" android:layout_height="4dp" android:layout_gravity="top|center_horizontal" android:layout_marginTop="6dp" android:background="@drawable/sheet_grip"/>
 <LinearLayout android:id="@+id/sheetContent" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="20dp" android:orientation="vertical">
 <LinearLayout android:id="@+id/sheetHandle" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:baselineAligned="false">
 <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/selection_title" android:textSize="11sp" android:textColor="@color/wine"/>

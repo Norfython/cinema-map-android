@@ -46,6 +46,14 @@ class MainActivity : AppCompatActivity() {
    view.setPadding(bars.left,bars.top,bars.right,bars.bottom)
    insets
   }
+  findViewById<android.widget.TextView>(R.id.seatLegend)?.let { legend ->
+   val label=android.text.SpannableString(legend.text)
+   for ((symbol,color) in listOf('\u25A0' to 0xFFBD353C.toInt(),'\u25B0' to 0xFFD6C7BD.toInt())) {
+    val index=label.indexOf(symbol)
+    if(index>=0) label.setSpan(android.text.style.ForegroundColorSpan(color),index,index+1,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+   }
+   legend.text=label
+  }
   sheet.root.background=TicketDrawable(resources.displayMetrics.density,landscape)
   behavior=BottomSheetBehavior.from(sheet.root)
   behavior.isHideable=false; behavior.isFitToContents=true; behavior.skipCollapsed=false
@@ -81,11 +89,14 @@ class MainActivity : AppCompatActivity() {
     model.uiState.collect { state ->
      binding.cinemaMap.render(state.seats,state.selectedIds,state.filter,state.focusedSeatId)
      adapter.submitList(state.selectedSeats)
+     adapter.highlight(state.focusedSeatId)
      val hasSelection=state.selectedIds.isNotEmpty()
      sheet.selectionSummary.text=if(hasSelection) state.selectedSeats.joinToString(" \u00B7 ") { it.id } else getString(R.string.empty_selection)
+     sheet.selectionSummary.setCompoundDrawablesRelativeWithIntrinsicBounds(if(hasSelection) R.drawable.ic_selected_seat_badge else 0,0,0,0)
+     sheet.selectionSummary.compoundDrawablePadding=dp(12)
      sheet.selectionSummary.visibility=if(state.sheetExpanded && hasSelection) View.GONE else View.VISIBLE
      sheet.selectedSeats.visibility=if(state.sheetExpanded && hasSelection) View.VISIBLE else View.GONE
-     sheet.selectionCount.text=if(hasSelection) getString(R.string.selection_count,state.selectedIds.size,state.capacity) else getString(R.string.empty_hint)
+     sheet.selectionCount.text=if(hasSelection) getString(R.string.ticket_total_count,state.selectedIds.size,state.capacity) else getString(R.string.ticket_total_empty)
      sheet.totalPrice.text=formatVnd(state.totalVnd)
      sheet.clearSelection.visibility=if(hasSelection) View.VISIBLE else View.GONE
      sheet.sheetToggle.setText(if(state.sheetExpanded) R.string.collapse_sheet else R.string.details_placeholder)

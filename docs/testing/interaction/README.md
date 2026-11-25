@@ -8,9 +8,15 @@ Ngày kiểm tra: 25/11/2026. Pixel 5 emulator, Android 11/API 30. Giữ bộ d�
 
 ## Kết quả
 
-`gradlew.bat testDebugUnitTest lintDebug assembleDebug connectedDebugAndroidTest` thành công: 15 unit tests, 4 Android tests, không failure. Lint 0 errors / 13 warnings.
+`gradlew.bat testDebugUnitTest lintDebug assembleDebug connectedDebugAndroidTest` thành công: 15 unit tests, 4 Android tests, không failure. Sau rà soát giao diện, lint 0 errors / 13 warnings.
 
-Các cảnh báo được giữ để theo dõi: 6 gợi ý cập nhật dependency/toolchain; 3 gợi ý cấu trúc layout; 2 icon từ template; 2 gợi ý KTX. FrameLayout của Sheet giữ riêng nền vé và phần nội dung có chiều cao nhìn thấy thay đổi; không bỏ parent theo gợi ý lint vì hai phần có trách nhiệm khác nhau. Không tắt lint.
+Các cảnh báo được giữ để theo dõi gồm gợi ý cập nhật dependency/toolchain, cấu trúc layout, icon từ template và KTX. FrameLayout của Sheet giữ riêng nền vé và phần nội dung có chiều cao nhìn thấy thay đổi; không bỏ parent theo gợi ý lint vì hai phần có trách nhiệm khác nhau. Không tắt lint.
+
+Legend dọc có ID riêng để tô màu từng ký hiệu; ngang dùng các nhãn riêng nên lookup này được xử lý nullable. Lint ghi nhận khác ID giữa hai cấu hình; đây không phải lỗi thiếu View trong luồng chạy.
+
+## Rà soát hình ảnh theo phản hồi
+
+Asset `design-assets/icons/spider-eye-left.svg` và `spider-eye-right.svg` xác nhận mắt có nền trắng ivory, viền gần đen `#101D30`, stroke 1,2. Đã thay mắt vẽ tay bằng vector từ đúng path gốc; áp kích thước mắt VIP 14 × 11 tại y=6,25 và vương miện theo snapshot. Ghế VIP chọn dùng viền đỏ thay viền be. Bổ sung badge mắt ở summary, tay nắm Sheet, nhãn tổng tiền, dòng danh sách hai tầng với giá riêng và nền hồng khi focus; bổ sung các chi tiết header dọc và màu ký hiệu Legend còn thiếu. Các ảnh phía trên được cập nhật từ app chạy thực tế. Logic lựa chọn, giá và cử chỉ giữ nguyên.
 
 Unit tests kiểm tra round-trip, clamp từng trục, giữ anchor khi tâm pinch di chuyển, giới hạn scale, reveal trong viewport, hit-test tâm/góc bo/tay vịn/đôi/lối đi sau transform, điều kiện chọn, tổng và xóa/focus lặp. Android tests gửi MotionEvent thật vào View để kiểm tra tap/drag/cancel/pinch 2→1; kiểm tra footer và summary không bị cắt sau chọn; danh sách 12 ghế, tổng 1.440.000đ, xóa đầu/cuối, focus cùng dòng hai lần và clear về 0đ.
 
