@@ -51,6 +51,8 @@
   <string name="status_locked_label">Bị khóa</string>
   <string name="filter_condition">%1$s · %2$s</string>
   <string name="filter_results">%1$d ghế phù hợp · %2$s</string>
+  <string name="filter_results_compact">%1$d ghế phù hợp</string>
+  <string name="filter_results_compact_outside">%1$d ghế phù hợp · %2$d ghế chọn ngoài lọc</string>
   <string name="filter_empty">Không có ghế phù hợp\n%1$s</string>
   <string name="selection_outside_filter">%1$d ghế đã chọn nằm ngoài bộ lọc</string>
   <string name="map_result_count">2D · %1$d vị trí</string>

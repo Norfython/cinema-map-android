@@ -155,7 +155,7 @@ class MainActivity : AppCompatActivity() {
   choices.forEach { (view,type) -> view.setOnClickListener { model.setFilter(model.uiState.value.filter.copy(type=type)) } }
   binding.filterStatus.setOnClickListener { anchor ->
    val statuses=listOf(null,com.norf.cinemamap.model.SeatStatus.AVAILABLE,com.norf.cinemamap.model.SeatStatus.BOOKED,com.norf.cinemamap.model.SeatStatus.LOCKED)
-   PopupMenu(this,anchor).apply {
+   PopupMenu(this,anchor,android.view.Gravity.END).apply {
     statuses.forEachIndexed { index,status -> menu.add(0,index+1,index,statusLabel(status)).apply { isCheckable=true; isChecked=status==model.uiState.value.filter.status } }
     setOnMenuItemClickListener { item -> model.setFilter(model.uiState.value.filter.copy(status=statuses[item.itemId-1])); true }
     show()
@@ -194,7 +194,12 @@ class MainActivity : AppCompatActivity() {
   val clearWidth=if(emptyPortrait) android.view.ViewGroup.LayoutParams.MATCH_PARENT else dp(112)
   if(binding.clearFilter.layoutParams.width!=clearWidth) binding.clearFilter.layoutParams=binding.clearFilter.layoutParams.apply { width=clearWidth }
   val message=if(count==0) getString(R.string.filter_empty,condition) else getString(R.string.filter_results,count,condition)
-  binding.filterMessage.text=message+if(state.outsideFilterCount>0) "\n"+getString(R.string.selection_outside_filter,state.outsideFilterCount) else ""
+  val fullMessage=message+if(state.outsideFilterCount>0) "\n"+getString(R.string.selection_outside_filter,state.outsideFilterCount) else ""
+  binding.filterMessage.text=if(landscape) {
+   if(state.outsideFilterCount>0) getString(R.string.filter_results_compact_outside,count,state.outsideFilterCount)
+   else getString(R.string.filter_results_compact,count)
+  } else fullMessage
+  binding.filterMessage.contentDescription=fullMessage
   // Portrait has a separate count label; landscape keeps its compact map title.
   findViewById<android.widget.TextView>(R.id.mapCount)?.text=getString(R.string.map_result_count,count)
  }
