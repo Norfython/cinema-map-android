@@ -1,128 +1,168 @@
-# Cinema Map
+# PN Cinema — Sơ đồ rạp phim
 
-Ứng dụng Android sơ đồ phòng chiếu rạp phim tương tác, phục vụ bài giữa kỳ môn **Phát triển phần mềm cho thiết bị di động**. Bài làm cá nhân, sử dụng dữ liệu giả lập.
+Bài giữa kỳ môn **Phát triển phần mềm cho thiết bị di động**, đề tài 2: sơ đồ phòng chiếu rạp phim. Ứng dụng được viết bằng Kotlin và XML Views, sử dụng một Custom Canvas để vẽ sơ đồ và dữ liệu giả lập để xử lý lựa chọn ghế.
 
 Repository: [Norfython/cinema-map-android](https://github.com/Norfython/cinema-map-android).
 
-## Tiến độ hiện tại
+## Chức năng
 
-- Đã khởi tạo project Kotlin với giao diện XML, package `com.norf.cinemamap`.
-- Đã có Gradle Wrapper và commit khởi tạo `bd3f9af` trên nhánh `main`.
-- Đã triển khai sơ đồ tĩnh ngày 1: một Canvas, 180 đối tượng / 198 chỗ, hai lối đi, khung trung tâm 24 ghế và dữ liệu xác định.
-- Giao diện XML dùng View Binding, fonts/ảnh local, nền sáng ivory/burgundy, tổng tiền ban đầu 0đ; có bố cục dọc và ngang.
-- Đã có pan giới hạn, pinch quanh tâm hai ngón, chọn/bỏ chọn sau biến đổi, Reset có animation và Bottom Sheet hình vé với danh sách cuộn, xóa/focus và tổng tiền đồng bộ.
-- Đã nối bộ lọc loại/trạng thái kết hợp AND, xóa lọc, kết quả rỗng, chỉ báo lựa chọn ngoài lọc và hộp Chú thích. Lựa chọn, bộ lọc và Sheet được lưu qua SavedStateHandle; vị trí cuộn danh sách được lưu theo Activity.
-- Kiểm chứng lọc, xoay và khôi phục: [kết quả và hướng dẫn thử](docs/testing/filters-restoration/README.md).
-- Kiểm chứng tương tác: [kết quả và hướng dẫn thử](docs/testing/interaction/README.md).
-- Kiểm tra ngày 24/11/2026: `testDebugUnitTest`, `lintDebug`, `assembleDebug` thành công; 5 unit tests, 0 lỗi lint, 6 cảnh báo (phiên bản dependencies, icon template, gợi ý KTX). Đã cài/chạy và xem dọc/ngang trên Pixel 5 API 30 (Android 11).
+- Hiển thị 180 đối tượng ghế, tương ứng 198 chỗ ngồi, với ghế thường, VIP, ghế đôi, hai lối đi và vùng trung tâm.
+- Phân biệt bốn trạng thái: trống, đang chọn, đã đặt và bị khóa.
+- Kéo sơ đồ có giới hạn biên; phóng to, thu nhỏ bằng hai ngón tay và chọn ghế sau khi thay đổi góc nhìn.
+- Lọc kết hợp loại ghế và trạng thái; thông báo khi không có kết quả hoặc có lựa chọn nằm ngoài bộ lọc.
+- Nút **Toàn cảnh** đưa sơ đồ về góc nhìn ban đầu; nút **Chú thích** giải thích loại ghế, giá và ký hiệu.
+- Bottom Sheet hình vé có trạng thái thu gọn/mở rộng, tổng tiền và danh sách cuộn. Có thể xóa từng ghế, xóa toàn bộ hoặc chạm một mục để định vị ghế trên sơ đồ.
+- Giữ danh sách lựa chọn, bộ lọc và trạng thái mở vé khi xoay màn hình.
 
-Kế hoạch chi tiết: [docs/implementation-plan.md](docs/implementation-plan.md).
+Giá vé và trạng thái ghế đều là dữ liệu mẫu; ứng dụng không thực hiện thanh toán hay đặt vé thực tế.
 
-Bộ bàn giao thiết kế: [docs/design/README.md](docs/design/README.md), gồm đầy đủ ảnh trạng thái, thông số, hành vi, dữ liệu và assets. Thiết kế đã chốt trên [Figma — T8 · Final UI UX](https://www.figma.com/design/vo0lZ1oZ1qaZWT8BQUBAiR/Mobile?node-id=43-7).
+## Video và hình ảnh
 
-## Phạm vi dự kiến
+[**Xem video demo — 3 phút 24 giây**](docs/demo/cinema-map-demo.mp4) · [Phụ đề tiếng Việt](docs/demo/cinema-map-demo.vi.srt)
 
-- Vẽ toàn bộ sơ đồ trên một Canvas: 180 đối tượng, gồm 72 ghế thường, 90 VIP và 18 ghế đôi; tổng 198 chỗ ngồi.
-- Chia khu, có nhãn và hai lối đi dọc thẳng hàng; mỗi ghế đôi là một đối tượng chứa hai chỗ ngồi.
-- Khung tham chiếu Vùng trung tâm bao 24 ghế E07–H12, thu phóng cùng sơ đồ và không thay đổi giá/trạng thái ghế.
-- Phân biệt trống, đang chọn, đã đặt và bị khóa.
-- Pan có giới hạn, pinch-to-zoom quanh tâm hai ngón và chọn ghế chính xác sau Pan/Zoom.
-- Legend, bộ lọc loại/trạng thái, thông báo không có kết quả và Reset View có chuyển động.
-- Bottom Sheet thu gọn/mở rộng, tổng tiền giả lập, danh sách cuộn, xóa và định vị ghế; đồng bộ hai chiều với Canvas.
-- Giữ lựa chọn khi xoay, dùng được ở cả màn hình dọc và ngang.
+Video ghi lại ứng dụng chạy trên Android Emulator, có lời dẫn tổng hợp tiếng Việt và nhạc nền. Nội dung gồm Pan, Pinch-to-Zoom, chọn/bỏ chọn, bộ lọc, Bottom Sheet, Reset View và giữ trạng thái khi xoay. [Kịch bản và mốc thời gian](docs/demo-script.md).
 
-Không có backend, thanh toán hoặc đặt vé thực tế.
+<p>
+  <img src="docs/testing/final/portrait-two-selected.png" width="280" alt="Chọn G14 và G15, tổng tiền 240.000đ">
+  <img src="docs/testing/final/portrait-expanded.png" width="280" alt="Vé mở rộng với danh sách ghế đã chọn">
+</p>
 
-## Môi trường và hướng dẫn chạy
-
-Thông số đọc từ cấu hình project tại commit `bd3f9af`:
+## Cài đặt và chạy
 
 | Thành phần | Cấu hình |
 |---|---|
-| Ngôn ngữ / UI | Kotlin / Android Views và XML |
+| Ngôn ngữ và giao diện | Kotlin, XML Views, View Binding |
 | Minimum SDK | API 26 |
 | Compile / Target SDK | API 37 |
 | Android Gradle Plugin | 9.4.1 |
 | Gradle Wrapper | 9.6.0 |
-| Gradle daemon JVM toolchain | Java 25 |
-| Java source/target compatibility | Java 11 |
+| JVM chạy Gradle | Java 25, cấu hình trong `gradle-daemon-jvm.properties` |
+| Java source / target | Java 11 |
 
-JVM chạy Gradle và mức tương thích mã Java là hai cấu hình khác nhau. Phiên bản Android Studio và kết quả chạy thực tế sẽ được bổ sung sau khi xác nhận trên Windows.
+### Android Studio
 
-### Android Studio trên Windows
+1. Clone repository và mở thư mục chứa `settings.gradle.kts` cùng thư mục `app/`.
+2. Chờ Gradle Sync; cài Android SDK Platform 37.0 và các SDK Tools được yêu cầu.
+3. Lần chạy đầu cần kết nối mạng để tải dependencies và JDK theo cấu hình toolchain.
+4. Chọn emulator hoặc điện thoại Android từ API 26 trở lên, sau đó nhấn **Run**.
 
-1. Clone repository, hoặc dùng bản local đã kết nối GitHub. Với repo Private, đăng nhập tài khoản có quyền truy cập.
-2. Trong Android Studio chọn **Open**, mở thư mục chứa `settings.gradle.kts` và `app/`.
-3. Chờ Gradle Sync; cài SDK còn thiếu theo thông báo. Giữ cấu hình toolchain của project nếu Sync hoạt động.
-4. Chọn emulator hoặc điện thoại Android có API từ 26 trở lên.
-5. Nhấn **Run** để cài và mở ứng dụng.
+### Dòng lệnh
 
-Lệnh kiểm tra trong PowerShell, chạy ở thư mục gốc project:
+Trên Windows, mở PowerShell tại thư mục gốc dự án:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
 .\gradlew.bat lintDebug
 .\gradlew.bat assembleDebug
+.\gradlew.bat connectedDebugAndroidTest
 ```
 
-Trên Linux/macOS, dùng `./gradlew` thay cho `.\gradlew.bat`. Mỗi hệ điều hành cấu hình SDK riêng qua `local.properties`; không commit file này hoặc sao chép đường dẫn SDK giữa Windows và Linux.
+Trên Linux, cấu hình `ANDROID_HOME` hoặc `sdk.dir` trong `local.properties`, rồi chạy:
 
-Hiện project chỉ có các test template; các test hình học và trạng thái sẽ được thêm cùng chức năng. APK debug sau khi build thành công nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
+```bash
+bash gradlew testDebugUnitTest lintDebug assembleDebug
+bash gradlew connectedDebugAndroidTest
+```
 
-## Kiến trúc và dữ liệu dự kiến
+`connectedDebugAndroidTest` cần emulator/điện thoại đã kết nối và xuất hiện trong `adb devices`. APK debug được tạo tại `app/build/outputs/apk/debug/app-debug.apk`. Đường dẫn SDK trong `local.properties` được cấu hình riêng trên từng máy và không đưa vào Git.
+
+## Kiến trúc mã nguồn
 
 ```text
 app/src/main/java/com/norf/cinemamap/
-├── MainActivity.kt              # Hiện có: màn hình khung
-├── data/MockCinemaData.kt       # Dự kiến: dữ liệu cố định
-├── model/                      # Dự kiến: ghế, loại, trạng thái và bộ lọc
-├── map/                        # Dự kiến: Canvas, hình học, transform, hit-testing
-└── ui/                         # Dự kiến: ViewModel, UI state và danh sách ghế
+├── MainActivity.kt              # Kết nối giao diện, bộ lọc và Bottom Sheet
+├── data/MockCinemaData.kt       # Dữ liệu ghế cố định
+├── model/                      # Seat, SeatFilter, WorldRect và enum
+├── map/
+│   ├── MapGeometry.kt          # Bố cục ghế, lối đi và vùng trung tâm
+│   ├── ViewportTransform.kt    # Chuyển tọa độ và giới hạn Pan/Zoom
+│   ├── SeatHitTester.kt        # Kiểm tra hình học tại vị trí chạm
+│   └── CinemaMapView.kt        # Vẽ Canvas và xử lý cử chỉ
+└── ui/
+    ├── CinemaUiState.kt        # Trạng thái và các giá trị suy ra
+    ├── CinemaViewModel.kt      # StateFlow và SavedStateHandle
+    ├── SelectedSeatAdapter.kt  # Danh sách ghế trên vé
+    ├── FilterBarLayout.kt      # Bố trí bộ lọc theo chiều rộng
+    └── TicketDrawable.kt       # Vẽ nền vé
 ```
 
-Dữ liệu ghế tách khỏi lớp vẽ. ViewModel dự kiến giữ tập ID đang chọn và bộ lọc; Canvas và Bottom Sheet cùng đọc nguồn trạng thái đó. Không tạo View riêng cho từng ghế.
+Dữ liệu ghế, trạng thái lựa chọn và lớp vẽ được tách riêng. Toàn bộ sơ đồ nằm trên một Canvas; các View XML dùng cho bộ lọc, nút công cụ và Bottom Sheet. `MainActivity` quan sát `StateFlow` từ ViewModel để cập nhật các thành phần giao diện.
 
-Ghế thường/VIP có 18 đối tượng mỗi hàng, ghế đôi có 9 đối tượng mỗi hàng. Mỗi khối rộng bằng nhau để hai lối đi không lệch giữa các loại ghế. Dữ liệu cố định dành sẵn tổ hợp **Ghế đôi + Bị khóa** trả về 0 để kiểm tra thông báo không có kết quả.
+## Tổ chức dữ liệu
 
-Chi tiết bố cục, giá và phân bố trạng thái: [mục 4 của kế hoạch](docs/implementation-plan.md#4-hợp-đồng-dữ-liệu-và-hành-vi).
+| Loại ghế | Hàng | Số đối tượng | Giá mỗi đối tượng | Số chỗ mỗi đối tượng |
+|---|---|---:|---:|---:|
+| Thường | A–D | 72 | 80.000đ | 1 |
+| VIP | E–I | 90 | 120.000đ | 1 |
+| Đôi | J–K | 18 | 160.000đ | 2 |
 
-## Tọa độ và hit-testing dự kiến
+Mỗi đối tượng có ID, hàng, số ghế, loại, trạng thái gốc, giá và hình chữ nhật giới hạn trong hệ tọa độ sơ đồ. Một ghế đôi có một ID và được tính là hai chỗ ngồi, giá 160.000đ mỗi cặp.
 
-Với tọa độ screen cục bộ trong Canvas View:
+`MockCinemaData` tạo dữ liệu cố định gồm 132 đối tượng trống, 36 đã đặt và 12 bị khóa. Các hàng chia thành ba khối có chiều rộng tương ứng để hai lối đi thẳng hàng giữa ghế đơn và ghế đôi. Vùng trung tâm bao 24 ghế E07–H12.
+
+Tổ hợp **Ghế đôi + Bị khóa** có 0 kết quả, dùng để kiểm tra thông báo lọc rỗng. Ví dụ, chọn G14 và G15 cho tổng 240.000đ. [Chi tiết dữ liệu](docs/design/data-contract.md).
+
+## Chuyển đổi tọa độ và hit-testing
+
+Ứng dụng dùng hai hệ tọa độ: `world` để bố trí sơ đồ và `screen` để xử lý vị trí chạm trong `CinemaMapView`. Với tỷ lệ `scale` và độ dịch chuyển `offset`:
 
 ```text
-screen = world × scale + offset
-world = (screen - offset) / scale
+screenX = worldX × scale + offsetX
+screenY = worldY × scale + offsetY
+worldX  = (screenX - offsetX) / scale
+worldY  = (screenY - offsetY) / scale
 ```
 
-Khi zoom, tính điểm world dưới tâm cử chỉ rồi cập nhật offset để giữ điểm đó dưới tâm mới, trong phạm vi giới hạn Pan. Khi tap, đổi screen về world trước khi kiểm tra hình học ghế; vùng kiểm tra phải khớp hình được vẽ, kể cả góc bo và ghế đôi.
+Khi pinch, ứng dụng xác định điểm world dưới tâm hai ngón tay trước khi đổi tỷ lệ, rồi tính lại offset để giữ điểm đó dưới tâm cử chỉ mới:
 
-## Quản lý trạng thái và hiệu năng dự kiến
+```text
+anchorWorld = screenToWorld(previousFocus)
+newOffset   = currentFocus - anchorWorld × newScale
+```
 
-- Dùng tập ID để tránh lựa chọn trùng; trạng thái đang chọn không ghi đè trạng thái gốc.
-- Bộ lọc không âm thầm xóa lựa chọn; Reset chỉ đổi góc nhìn.
-- ViewModel và SavedStateHandle giữ lựa chọn, bộ lọc khi xoay; tính lại viewport theo kích thước mới.
-- Chuẩn bị trước hình học và tái sử dụng Paint/Path; chỉ vẽ lại khi dữ liệu hoặc trạng thái hiển thị thay đổi.
+Tỷ lệ được giới hạn từ mức vừa khung đến 5 lần mức đó. Offset được giới hạn theo viewport; ở biên, việc giữ sơ đồ trong vùng cho phép được ưu tiên. Khi sơ đồ nhỏ hơn viewport, nó được căn giữa.
 
-Các biện pháp này sẽ được xác minh khi triển khai; hiện chưa có số đo hiệu năng.
+Khi chạm, vị trí screen được đổi về world trước khi `SeatHitTester` kiểm tra các phần tựa, đệm và tay vịn có góc bo của ghế. Sau đó ứng dụng kiểm tra trạng thái ghế và bộ lọc để xử lý lựa chọn. Chạm vào lối đi không chọn ghế; ghế đã đặt hoặc bị khóa hiển thị phản hồi. Drag, pinch và `ACTION_CANCEL` được phân biệt với tap để tránh chọn nhầm.
 
-## Thiết kế, kiểm thử và video
+## Quản lý trạng thái
 
-- Figma: đã chốt T8, nền ivory và nhấn burgundy, poster 06 của Spider-Man: Brand New Day; ghế VIP dùng hướng C / Huy hiệu, số lớn và tựa bo mềm. Có trạng thái dọc/ngang, Sheet, lọc, không kết quả, focus, chú thích và phản hồi ghế không khả dụng.
-- Bản lưu trong repo: [35 ảnh và chỉ mục node](docs/design/screen-index.md), [thông số UI](docs/design/ui-spec.md), [hành vi](docs/design/interaction-spec.md), [dữ liệu](docs/design/data-contract.md), [tokens](docs/design/tokens.json) và [assets/nguồn](design-assets/sources.md).
-- Prototype minh họa các nhánh chính; pan/zoom, hit-testing và khôi phục trạng thái vẫn cần triển khai và kiểm thử Android.
-- Kiểm thử: danh sách trường hợp và tiêu chí nghiệm thu nằm trong kế hoạch; chưa có kết quả chạy được ghi nhận.
-- Video: chưa quay; sẽ bổ sung link video 1–5 phút, thể hiện đủ các chức năng bắt buộc.
+`CinemaViewModel` giữ tập ID đang chọn, bộ lọc và trạng thái mở vé. Danh sách ghế, số chỗ, tổng tiền kiểu `Long` và số lựa chọn ngoài bộ lọc được tính từ cùng trạng thái này. Vì vậy, thao tác trên Canvas hoặc xóa trên vé đều cập nhật cùng một tập lựa chọn.
 
-Ảnh dưới đây là **thiết kế Figma**, chưa phải ảnh chụp ứng dụng:
+Bộ lọc không xóa ghế đã chọn; nút Toàn cảnh chỉ đặt lại góc nhìn. Trạng thái gốc của ghế được giữ riêng với trạng thái đang chọn.
 
-<img src="docs/design/screens/portrait/p02-two-selected.png" width="360" alt="Thiết kế T8: sơ đồ rạp và Bottom Sheet hình vé, chọn G14 và G15">
+`SavedStateHandle` lưu lựa chọn, bộ lọc và trạng thái mở vé khi Activity được tạo lại. Vị trí cuộn được lưu qua trạng thái của LayoutManager. Khi xoay màn hình, bố cục và viewport được tính lại theo kích thước mới.
+
+## Hiệu năng
+
+- Tái sử dụng `Paint`, `Path`, `RectF`, Drawable và fonts trong lớp vẽ.
+- Chuẩn bị dữ liệu hình học và hit tester khi nhận dữ liệu ghế, không tạo lại trong `onDraw()`.
+- Dùng một Canvas cho toàn bộ sơ đồ, không tạo View riêng cho từng ghế.
+- Vẽ lại khi trạng thái, cử chỉ, kích thước hoặc animation thay đổi. Animation Reset/focus kéo dài 280ms và được hủy khi có cử chỉ mới.
+
+## Kiểm thử
+
+| Nội dung | Kết quả |
+|---|---|
+| Unit tests: dữ liệu, hình học, tọa độ, hit-testing, lựa chọn và khôi phục trạng thái | 18 tests đạt |
+| Android tests trên emulator Android 15 / API 35 | 9 tests đạt ở từng cấu hình bên dưới |
+| Lint | 0 lỗi, 26 cảnh báo |
+| Build và cài APK từ snapshot nguồn sạch | Thành công |
+
+Các cấu hình emulator đã chạy là 1080×2400/420dpi với cỡ chữ mặc định và 1080×1920/540dpi với cỡ chữ 130% (rộng 320dp), ở cả chế độ dọc và ngang. Ứng dụng cũng đã được sinh viên chạy thử trên điện thoại.
+
+[Báo cáo kiểm thử và ảnh ứng dụng](docs/testing/final/README.md) · [Checklist theo yêu cầu đề bài](docs/test-checklist.md).
+
+## Giới hạn và tài liệu
+
+- Chưa có virtual accessibility node cho từng ghế, nên thao tác chọn ghế bằng TalkBack chưa hoàn chỉnh.
+- Chưa đo FPS/độ trễ trên điện thoại hoặc kiểm thử toàn bộ dải API 26–37.
+- Khi vé mở rộng, một số nút phía dưới có thể bị che; thu gọn vé để dùng lại Chú thích và Toàn cảnh.
+
+Bản thiết kế và nguồn ảnh/fonts được lưu tại [docs/design](docs/design/README.md) và [design-assets/sources.md](design-assets/sources.md). [Kế hoạch triển khai](docs/implementation-plan.md).
 
 ## Nhật ký sử dụng AI Agent
 
-**Công cụ:** Codex (mô hình GPT-6.1-Sol, môi trường hỗ trợ: Linux và Windows) và Antigravity (mô hình Gemini 4 Hydrogen). Nhật ký được tổng hợp theo ngày và nhóm nhiệm vụ.
-
-AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo phương án kỹ thuật, rà soát cấu hình, thiết kế Figma, viết mã và chuẩn bị tài liệu kiểm chứng. Sinh viên lựa chọn đề tài và công nghệ, khởi tạo repository và dự án Android, xác định yêu cầu dữ liệu, lựa chọn giao diện và phản hồi để hiệu chỉnh sản phẩm. Phần triển khai hiện có gồm sơ đồ ghế, Pan/Zoom, hit-testing, lựa chọn và tính tiền, Bottom Sheet, bộ lọc, hộp Chú thích và lưu/khôi phục trạng thái; AI hỗ trợ tạo và chỉnh sửa mã theo các yêu cầu đó. Kết quả test, lint, build và ảnh ứng dụng được ghi trong các báo cáo kiểm chứng. Phạm vi kiểm tra chủ yếu trên emulator; vẫn còn hạn chế về vùng sơ đồ ở cấu hình màn hình hẹp và font lớn, chưa thay thế kiểm tra cuối trên thiết bị và hồ sơ nộp bài.
+Công cụ sử dụng: **Codex, GPT-6.1-Sol** trên Linux/Windows và **Antigravity, Gemini 4 Hydrogen**. Nhật ký dưới đây ghi nhiệm vụ, nội dung hỗ trợ và phần sinh viên thực hiện, chỉnh sửa, kiểm chứng theo từng ngày.
 
 | Công cụ, phiên bản, nền tảng | Thời gian truy cập | Tóm tắt prompt | Mục đích sử dụng | Nội dung AI tạo | Nội dung sinh viên tự thực hiện, chỉnh sửa và kiểm chứng |
 |---|---|---|---|---|---|
@@ -150,13 +190,5 @@ AI được sử dụng để hỗ trợ phân tích yêu cầu, tham khảo ph�
 | Codex, GPT-6.1-Sol | 26/11/2026 | Hỗ trợ kết nối bộ lọc loại/trạng thái, kết quả rỗng và hộp Chú thích | Hoàn thiện thao tác lọc mà không làm lệch lựa chọn hoặc tổng tiền | Loại ghế, menu trạng thái, phép lọc AND, số kết quả, chỉ báo lựa chọn ngoài lọc, nút Xóa bộ lọc, dialog loại/giá/trạng thái và phản hồi Snackbar cho ghế không khả dụng | Sinh viên đề xuất ca lọc không có kết quả, cách thiết kế, yêu cầu giữ lựa chọn ngoài bộ lọc và làm rõ cách mở Chú thích, kiểm tra luồng mới. |
 | Codex, GPT-6.1-Sol | 26/11/2026 | Hỗ trợ rà soát bố cục dọc/ngang và khả năng giữ vị trí danh sách | Tránh Sheet che sơ đồ hoặc mất ngữ cảnh khi tái tạo giao diện | Điều chỉnh insets và chiều cao Sheet, giữ ý định mở/đóng, lưu trạng thái LayoutManager và chỉ phục hồi sau khi có dữ liệu; bổ sung kiểm tra recreation, xoay và một ca khôi phục tiến trình nền | Sinh viên kiểm tra và phát hiện lỗi, đặt yêu cầu dùng được ở cả hai hướng, giữ lựa chọn và danh sách khi chuyển hướng, đồng thời giữ vùng Canvas còn thao tác được. Trực tiếp kiểm tra, rà soát thêm. |
 | Codex, GPT-6.1-Sol | 26/11/2026 | Hỗ trợ sửa bố cục hàng lọc và căn menu trạng thái | Giữ nhãn trạng thái đầy đủ và tránh thông báo chiếm quá nhiều chiều cao | FilterBarLayout đo nhãn trạng thái dài nhất, chuyển thành hai hàng khi thiếu chỗ; menu căn mép phải, thông báo ngang rút gọn và giữ mô tả đầy đủ cho accessibility; bổ sung FilterLayoutTest | Sinh viên giữ yêu cầu chữ/control không bị cắt và sơ đồ còn dùng được khi lọc. Tự kiểm tra đối chiếu và điều chỉnh thêm |
-
-
-### Nguyên tắc cập nhật
-
-
-- Ghi ngày sử dụng, nhóm nhiệm vụ và nội dung hỗ trợ thực tế; không yêu cầu ghi giờ truy cập.
-- Khi AI hỗ trợ lập trình, bổ sung đường dẫn file, lớp/hàm liên quan và mã commit nếu có.
-- Phân biệt nội dung AI đề xuất với phần sinh viên tự thực hiện, điều chỉnh và kiểm chứng; ghi rõ lỗi hoặc hạn chế phát hiện được.
-- Chỉ ghi kết quả build, kiểm thử và vận hành sau khi thực hiện; nếu chưa kiểm chứng thì nêu đúng trạng thái.
-- Tóm tắt prompt bảo toàn yêu cầu và ràng buộc chính; lưu prompt nguyên văn là tùy chọn, không công khai thông tin đăng nhập hoặc dữ liệu riêng tư.
+| Codex, GPT-6.1-Sol | 27/11/2026 | Hỗ trợ rà soát, tái hiện và sửa các vấn đề còn lại của bố cục và xoay màn hình | Giữ vùng tương tác Canvas và tránh lỗi khi Activity được tạo lại | MapVisibilityTest tái hiện Canvas còn 5px; chỉnh bố cục portrait gọn và header landscape; sửa callback dùng nhầm hướng bố cục; cải thiện phép đo test theo phản hồi review. | Sinh viên giữ lựa chọn giao diện, hoàn thiện ứng dụng và sử dụng kết quả kiểm chứng làm cơ sở rà soát. |
+| Codex, GPT-6.1-Sol             | 27/11/2026 | Hỗ trợ hoàn thiện tài liệu và dựng video minh họa đẹp, rõ thao tác, đúng nội dung đề thi | Chuẩn bị hồ sơ nộp bài và minh chứng chức năng bằng ứng dụng thật | Driver phát MotionEvent và ghi hình trên emulator, ảnh app, lời dẫn tổng hợp tiếng Việt; cập nhật README, checklist và báo cáo build/khôi phục tiến trình. | Sinh viên chuẩn bị kịch bản, luồng minh họa, phụ đề, nhạc nền, yêu cầu agent hỗ trợ quay và dựng video, xác định tiêu chí thẩm mỹ và nội dung cần đáp ứng. |

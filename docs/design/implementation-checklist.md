@@ -1,6 +1,6 @@
 # T8 — Checklist triển khai và đối chiếu
 
-Các ô chưa được đánh dấu vì chưa triển khai ứng dụng. Kiểm tra tài liệu/ảnh không thay thế kiểm thử Android.
+Danh sách gốc để đối chiếu thiết kế. Ứng dụng đã được triển khai; kết quả Pass/giới hạn thực tế được quản lý tại [checklist cuối](../test-checklist.md) và [báo cáo kiểm chứng](../testing/final/README.md). Không suy ra trạng thái kiểm thử từ ảnh Figma hoặc từ checkbox lịch sử.
 
 ## Nền tảng và dữ liệu
 

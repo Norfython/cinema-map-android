@@ -1,6 +1,6 @@
 # Kế hoạch thực hiện Interactive Cinema Map — Kotlin, 4 ngày
 
-> Tài liệu triển khai dự kiến. Chỉ đánh dấu hoàn thành sau khi thực hiện và kiểm tra; các chức năng mô tả dưới đây chưa được triển khai trong app khung.
+> Kế hoạch gốc cho bốn ngày, giữ lại để đối chiếu phạm vi. Ứng dụng đã được triển khai; kết quả kiểm chứng hiện tại ghi tại [checklist cuối](test-checklist.md) và [báo cáo 27/11/2026](testing/final/README.md). Các checkbox theo lịch bên dưới không thay thế báo cáo thực tế.
 
 **Goal:** Xây dựng ứng dụng Android sơ đồ rạp phim với 180 đối tượng ghế trên một Canvas, tương tác đúng, trạng thái nhất quán và hồ sơ nộp bài đầy đủ.
 
@@ -38,15 +38,15 @@ Không thêm đăng nhập, thanh toán, nhiều rạp, nhiều suất chiếu h
 
 ## 2. Thiết lập repository — thực hiện đầu tiên
 
-Repository: `cinema-map-android`; tên app: `Cinema Map`; package đã khởi tạo: `com.norf.cinemamap`.
+Repository: `cinema-map-android`; tên app hiện tại: `PN Cinema`; package đã khởi tạo: `com.norf.cinemamap`.
 
 - [x] Khởi tạo Android project Kotlin với XML Views, Gradle Kotlin DSL; đã xác minh từ mã nguồn commit `bd3f9af`.
-- [ ] Bật View Binding khi bắt đầu triển khai giao diện và xác minh lại trong Android Studio.
+- [x] Đã bật View Binding cho giao diện XML; build được xác minh trong các báo cáo.
 - [x] Cấu hình ban đầu có `minSdk 26`, compile/target SDK 37, AGP 9.4.1, Gradle 9.6.0 và Gradle daemon toolchain Java 25, theo mã nguồn đã kiểm tra.
-- [ ] Xác minh Sync/Build/Run trong Android Studio bên Windows; giữ bộ công cụ hiện tại nếu chạy được. Chưa có kết quả build được ghi nhận trong tài liệu này.
+- [ ] Xác minh lại môi trường Android Studio Windows của sinh viên nếu dùng để nộp. Báo cáo cuối đã xác minh build/run trên Linux; kết quả đó không tự xác nhận phiên bản Android Studio Windows hiện tại.
 - [x] Repository có Gradle Wrapper, bao gồm `gradle-wrapper.jar`.
-- [ ] Thêm `.gitignore`: `.gradle/`, `**/build/`, `local.properties`, cache IDE và khóa ký cá nhân. Không commit SDK, token hoặc file máy cá nhân.
-- [ ] Giữ dependency tối thiểu, dùng version catalog nếu template có sẵn; không thêm DI framework cho một màn hình.
+- [x] Đã thêm `.gitignore`: `.gradle/`, `**/build/`, `local.properties`, cache IDE và khóa ký cá nhân. Không commit SDK, token hoặc file máy cá nhân.
+- [x] Giữ dependency tối thiểu, dùng version catalog nếu template có sẵn; không thêm DI framework cho một màn hình.
 - [x] Đã tạo repository GitHub, nhánh `main`, có commit khởi tạo `bd3f9af`.
 - [ ] Sau mỗi phần việc hoàn thành, kiểm tra, commit và push; không cần GitFlow cho bài cá nhân.
 - [x] Đã có README, kế hoạch, checklist triển khai UI/UX và nhật ký AI; tiếp tục cập nhật theo công việc thực tế.
@@ -386,14 +386,19 @@ Không cắt Canvas duy nhất, pinch, hit-testing sau biến đổi, Reset, Leg
 
 ## 10. Định nghĩa hoàn thành
 
-- [ ] App build và chạy từ checkout sạch.
-- [ ] Đủ 180 đối tượng trên một Canvas, rõ bố cục, lối đi, nhãn và trạng thái.
-- [ ] Pan/Zoom/hit-testing đúng, có giới hạn và phản hồi mượt.
-- [ ] Legend, lọc/xóa lọc/không có kết quả và Reset đúng quy ước.
-- [ ] Sheet thu gọn/mở rộng/cuộn/focus/xóa; đồng bộ hai chiều ngay.
-- [ ] Lựa chọn không mất khi xoay; giao diện dọc/ngang sử dụng được.
-- [ ] Test logic và checklist thiết bị đã thực hiện, ghi kết quả trung thực.
+- [x] App build từ snapshot nguồn sạch có manifest và chạy trên emulator; mã nguồn đã kiểm chứng tại commit `dbf3a2d`.
+- [x] Đủ 180 đối tượng trên một Canvas, rõ bố cục, lối đi, nhãn và trạng thái.
+- [x] Pan/Zoom/hit-testing đúng, có giới hạn và phản hồi mượt.
+- [x] Legend, lọc/xóa lọc/không có kết quả và Reset đúng quy ước.
+- [x] Sheet thu gọn/mở rộng/cuộn/focus/xóa; đồng bộ hai chiều ngay.
+- [x] Lựa chọn không mất khi xoay; giao diện dọc/ngang sử dụng được.
+- [x] Test logic và checklist thiết bị đã thực hiện, ghi kết quả trung thực.
 - [ ] README, AI log, lịch sử Git, video và quyền truy cập đều đầy đủ.
 - [ ] Có thể tự giải thích vì sao zoom giữ tâm, vì sao hit-testing vẫn đúng sau Pan/Zoom, và vì sao Sheet không có state riêng gây lệch Canvas.
 
 Hoàn thành kế hoạch không đồng nghĩa đã hoàn thành bài thi: chỉ đánh dấu các ô sau khi thực hiện và có bằng chứng kiểm tra.
+
+
+## Kết quả hoàn thiện 27/11/2026
+
+Đã bổ sung bố cục gọn cho màn hình thấp/chữ lớn và sửa race callback khi xoay; 18 unit tests và 9 Android tests đạt ở từng cấu hình cao mặc định và 320dp/font130%. Build nguồn sạch, ảnh app thật, README và video được ghi ở báo cáo cuối. Lịch gốc là 23–26/11; ngày kiểm chứng thực tế là 27/11, không chỉnh lùi ngày hoặc lịch sử Git. Mã nguồn hoàn thiện được lưu tại commit `dbf3a2d`; hồ sơ nộp gồm README, báo cáo kiểm thử và video trong repository. Việc sinh viên tự giải thích mã và kiểm quyền truy cập bài nộp vẫn cần thực hiện.

@@ -1,6 +1,6 @@
 # T8 — Bộ bàn giao UI/UX
 
-Bản thiết kế được sinh viên lựa chọn ngày 24/11/2026: **T8**, nền ivory, nhấn burgundy, poster 06 của *Spider-Man: Brand New Day*. Đây là tài liệu triển khai; app hiện vẫn là project khung.
+Bản thiết kế được sinh viên lựa chọn ngày 24/11/2026: **T8**, nền ivory, nhấn burgundy, poster 06 của *Spider-Man: Brand New Day*. Đây là bộ tham chiếu thiết kế gốc; ứng dụng đã được triển khai. Xem [ảnh app thật và kết quả kiểm chứng](../testing/final/README.md) để đối chiếu phần triển khai và các điều chỉnh cho màn hình thấp.
 
 Nguồn thiết kế: [page T8 · Final UI UX trên Figma](https://www.figma.com/design/vo0lZ1oZ1qaZWT8BQUBAiR/Mobile?node-id=43-7). [Màn hình chính đã chọn hai ghế](https://www.figma.com/design/vo0lZ1oZ1qaZWT8BQUBAiR/Mobile?node-id=46-68). Bản T8 gốc và các thử nghiệm được giữ nguyên trên các page cũ.
 

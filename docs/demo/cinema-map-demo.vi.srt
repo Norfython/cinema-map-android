@@ -1,0 +1,156 @@
+1
+00:00:01,000 --> 00:00:02,029
+Phúc Nguyên Cinema.
+
+2
+00:00:02,029 --> 00:00:05,116
+Một góc nhìn mới, một chỗ ngồi vừa ý.
+
+3
+00:00:05,116 --> 00:00:09,232
+Khám phá ứng dụng sơ đồ rạp phim tương tác trên Android.
+
+4
+00:00:11,000 --> 00:00:14,899
+Toàn bộ phòng chiếu được vẽ trên một Canvas duy nhất, với một trăm tám
+
+5
+00:00:14,899 --> 00:00:17,758
+mươi đối tượng và một trăm chín mươi tám chỗ ngồi.
+
+6
+00:00:17,758 --> 00:00:21,657
+Ba loại ghế, hai lối đi và vùng trung tâm giúp nhận biết bố cục
+
+7
+00:00:21,657 --> 00:00:23,216
+ngay từ góc nhìn tổng thể.
+
+8
+00:00:29,000 --> 00:00:33,453
+Dùng hai ngón tay để phóng to quanh tâm cử chỉ, rồi kéo để khám
+
+9
+00:00:33,453 --> 00:00:34,640
+phá từng khu ghế.
+
+10
+00:00:34,640 --> 00:00:37,905
+Tỷ lệ và phạm vi di chuyển đều được giới hạn.
+
+11
+00:00:37,905 --> 00:00:41,467
+Khi kéo tới biên, sơ đồ vẫn nằm trong vùng tương tác.
+
+12
+00:00:41,467 --> 00:00:45,920
+Chuyển từ hai ngón sang một ngón không tạo ra lựa chọn ngoài ý muốn.
+
+13
+00:00:55,000 --> 00:00:59,027
+Sau khi kéo và thu phóng, chạm vào ghế để chọn hoặc bỏ chọn.
+
+14
+00:00:59,027 --> 00:01:03,916
+Tọa độ chạm được chuyển về hệ tọa độ sơ đồ trước khi kiểm tra hình học.
+
+15
+00:01:03,916 --> 00:01:08,518
+Ghế đang chọn nổi bật với biểu tượng riêng, đồng thời chiếc vé cập nhật ngay.
+
+16
+00:01:08,518 --> 00:01:13,408
+Ghế đã đặt hoặc bị khóa chỉ hiển thị phản hồi, không được thêm vào lựa chọn.
+
+17
+00:01:21,000 --> 00:01:24,235
+Mở phần chi tiết để xem danh sách ghế đã chọn.
+
+18
+00:01:24,235 --> 00:01:29,234
+Khi danh sách dài, các mục cuộn độc lập trong khi tổng tiền luôn được giữ lại.
+
+19
+00:01:29,234 --> 00:01:32,763
+Chạm một mục để định vị ghế tương ứng trên sơ đồ.
+
+20
+00:01:32,763 --> 00:01:36,586
+Xóa một ghế trên vé cũng bỏ chọn đúng ghế đó trên Canvas.
+
+21
+00:01:36,586 --> 00:01:40,409
+Ghế đôi được tính là một đối tượng, tương ứng hai chỗ ngồi.
+
+22
+00:01:40,409 --> 00:01:44,232
+Mọi thông tin đều được suy ra từ cùng một nguồn trạng thái.
+
+23
+00:01:59,000 --> 00:02:03,131
+Bộ lọc kết hợp loại ghế và trạng thái theo điều kiện đồng thời.
+
+24
+00:02:03,131 --> 00:02:07,558
+Ghế không phù hợp được làm mờ, còn lựa chọn hiện có vẫn được giữ.
+
+25
+00:02:07,558 --> 00:02:12,279
+Với ghế đôi và trạng thái bị khóa, dữ liệu trả về không có kết quả.
+
+26
+00:02:12,279 --> 00:02:17,001
+Ứng dụng hiển thị thông báo rõ ràng cùng số lựa chọn nằm ngoài bộ lọc.
+
+27
+00:02:17,001 --> 00:02:19,952
+Xóa bộ lọc để trở lại đầy đủ sơ đồ.
+
+28
+00:02:29,000 --> 00:02:33,144
+Reset View đưa sơ đồ về vị trí và tỷ lệ mặc định bằng chuyển
+
+29
+00:02:33,144 --> 00:02:36,183
+động mượt, đồng thời giữ nguyên bộ lọc và chiếc vé.
+
+30
+00:02:36,183 --> 00:02:40,327
+Bảng chú thích luôn dễ truy cập, giải thích các loại ghế, mức giá và
+
+31
+00:02:40,327 --> 00:02:41,432
+ký hiệu trạng thái.
+
+32
+00:02:47,000 --> 00:02:51,480
+Khi xoay sang chế độ ngang, giao diện điều chỉnh bố cục để giữ vùng
+
+33
+00:02:51,480 --> 00:02:52,973
+tương tác của sơ đồ.
+
+34
+00:02:52,973 --> 00:02:57,453
+Danh sách ghế, tổng tiền, điều kiện lọc và trạng thái mở vé vẫn được
+
+35
+00:02:57,453 --> 00:02:59,544
+giữ sau khi Activity được tạo lại.
+
+36
+00:02:59,544 --> 00:03:03,128
+Trở về chế độ dọc, các thông tin tiếp tục nhất quán.
+
+37
+00:03:11,000 --> 00:03:12,277
+Phúc Nguyên Cinema.
+
+38
+00:03:12,277 --> 00:03:15,258
+Chọn chỗ ngồi, giữ trọn trải nghiệm.
+
+39
+00:03:15,258 --> 00:03:22,496
+Ứng dụng học tập sử dụng Kotlin, XML
+Views và Custom Canvas, với dữ liệu giả lập.

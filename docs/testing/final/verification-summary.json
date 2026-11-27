@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-27",
+  "source_base_commit": "03f56ee",
+  "source_state": "Source committed; build inputs match the verified clean-source manifest. Submission documents and video follow in a documentation commit.",
+  "build_input_files": 86,
+  "source_manifest_sha256": "e19d2855e0f9802e997bf93c3fe60cd6c37138bd03cf3a4efc5a84db5c6b09e8",
+  "unit_tests": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android_tests": [
+    {
+      "configuration": "1080x2400 420dpi font1.0 API35",
+      "passed": 9
+    },
+    {
+      "configuration": "1080x1920 540dpi (320dp) font1.3 API35",
+      "passed": 9
+    }
+  ],
+  "lint": {
+    "severity_counts": {
+      "Warning": 26
+    },
+    "issue_counts": {
+      "InconsistentLayout": 12,
+      "AndroidGradlePluginVersion": 2,
+      "GradleDependency": 5,
+      "NestedWeights": 1,
+      "IconXmlAndPng": 2,
+      "UseKtx": 4
+    }
+  },
+  "clean_source_build": "BUILD SUCCESSFUL: testDebugUnitTest lintDebug assembleDebug; no inherited project build/cache directories",
+  "apk_sha256": "e9d0445ff7baf40f8aa768a773726743da6bbd4bf236ce3734c94d833bbc499c",
+  "clean_apk_sha256": "c7154ac000e7123e58ada30ed2fbac9753af5a5d6636a92d962db18c8e207485",
+  "all_apk_entry_payloads_identical": true,
+  "clean_apk_install_and_launch": "Success; Canvas and ticket views present in fresh UI hierarchy",
+  "manual_process_restore": {
+    "pid_before": "5177",
+    "pid_after": "5380",
+    "verified": [
+      "PID actually disappeared while backgrounded",
+      "new PID after launch",
+      "G14/G15",
+      "VIP filter",
+      "expanded ticket",
+      "240000 VND"
+    ]
+  },
+  "demo": {
+    "duration_seconds": 204.0,
+    "size_bytes": 10862863,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "sha256": "218d2ad8796738c704454d33b2ef431e7d7f5c82b69253350a96d2a6bda76c30",
+    "capture": "real Android Emulator/API35 with injected touch MotionEvents",
+    "narration": "Vietnamese synthetic voice via Edge TTS",
+    "score": "original locally synthesized instrumental",
+    "full_decode_errors": 0,
+    "chapters": 9,
+    "audio_loudness_lufs": -16.89,
+    "audio_true_peak_dbtp": -3.83,
+    "strong_pinch_assertions": [
+      "zoom >2x fit before panning",
+      "selection after real zoom >1.25x fit"
+    ]
+  },
+  "limitations": [
+    "No full API26–37/device/font matrix",
+    "No per-seat TalkBack virtual nodes",
+    "No physical-device FPS measurement",
+    "Repository access for the evaluator must be verified"
+  ],
+  "student_confirmation": {
+    "physical_phone_check": true,
+    "ai_log_edited": true,
+    "basis": "Student confirmation in conversation; automated results remain emulator-based"
+  },
+  "verified_source_commit": "dbf3a2d84f747e3dbfecdacd89fe18fce665e2e9",
+  "pre_commit_verification": {
+    "build": "testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest: BUILD SUCCESSFUL",
+    "device": "connectedDebugAndroidTest: 9 passed on API35"
+  }
+}
