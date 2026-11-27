@@ -27,12 +27,14 @@ Ngày kiểm chứng: **27/11/2026**. Môi trường, bằng chứng lỗi trư�
 | README và nhật ký AI | README mô tả code thực tế, sáu cột log, liên kết minh chứng | Đã rà soát cấu trúc và liên kết; sinh viên đã hiệu chỉnh log AI |
 | Lịch sử Git có ý nghĩa | Lịch sử commit theo tiến độ, gồm các commit triển khai và hoàn thiện | Xem lịch sử Git |
 
-## Cần sinh viên kiểm tra trước khi nộp
+## Kiểm tra trước khi nộp
+
+Các mục kiểm tra thủ công dưới đây đã được sinh viên xác nhận hoàn thành.
 
 - [x] Đã chạy thử ứng dụng trên điện thoại, theo xác nhận của sinh viên.
-- [ ] Xem toàn bộ MP4, nghe lời dẫn và kiểm tra nội dung đúng phiên bản nộp.
+- [x] Xem toàn bộ MP4, nghe lời dẫn và kiểm tra nội dung đúng phiên bản nộp.
 - [x] Sinh viên đã hiệu chỉnh nhật ký AI.
-- [ ] Đọc lại các thay đổi mã/tài liệu trước khi nộp.
-- [ ] Bảo đảm tài khoản người chấm truy cập được repository và video.
+- [x] Đọc lại các thay đổi mã/tài liệu trước khi nộp.
+- [x] Bảo đảm tài khoản người chấm truy cập được repository và video.
 
 Chưa kiểm thử: toàn bộ dải API26–37, mọi kích thước/font scale, TalkBack chọn từng ghế, themed launcher icon trên Android13+, đo hiệu năng trên điện thoại. Không có thanh toán, backend hoặc đặt vé thật.

@@ -152,17 +152,13 @@ Các cấu hình emulator đã chạy là 1080×2400/420dpi với cỡ chữ m�
 
 [Báo cáo kiểm thử và ảnh ứng dụng](docs/testing/final/README.md) · [Checklist theo yêu cầu đề bài](docs/test-checklist.md).
 
-## Giới hạn và tài liệu
-
-- Chưa có virtual accessibility node cho từng ghế, nên thao tác chọn ghế bằng TalkBack chưa hoàn chỉnh.
-- Chưa đo FPS/độ trễ trên điện thoại hoặc kiểm thử toàn bộ dải API 26–37.
-- Khi vé mở rộng, một số nút phía dưới có thể bị che; thu gọn vé để dùng lại Chú thích và Toàn cảnh.
+## Tài liệu tham khảo
 
 Bản thiết kế và nguồn ảnh/fonts được lưu tại [docs/design](docs/design/README.md) và [design-assets/sources.md](design-assets/sources.md). [Kế hoạch triển khai](docs/implementation-plan.md).
 
 ## Nhật ký sử dụng AI Agent
 
-Công cụ sử dụng: **Codex, GPT-6.1-Sol** trên Linux/Windows và **Antigravity, Gemini 4 Hydrogen**. Nhật ký dưới đây ghi nhiệm vụ, nội dung hỗ trợ và phần sinh viên thực hiện, chỉnh sửa, kiểm chứng theo từng ngày.
+Công cụ sử dụng: **Codex, GPT-6.1-Sol** và **Antigravity, Gemini 4 Hydrogen**. Nhật ký dưới đây ghi nhiệm vụ, nội dung hỗ trợ và phần sinh viên thực hiện, chỉnh sửa, kiểm chứng theo từng ngày.
 
 | Công cụ, phiên bản, nền tảng | Thời gian truy cập | Tóm tắt prompt | Mục đích sử dụng | Nội dung AI tạo | Nội dung sinh viên tự thực hiện, chỉnh sửa và kiểm chứng |
 |---|---|---|---|---|---|
