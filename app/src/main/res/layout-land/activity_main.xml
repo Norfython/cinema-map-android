@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent">
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@+id/screenContent">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
+    <LinearLayout android:id="@+id/landscapeHeader" android:layout_width="match_parent" android:layout_height="56dp" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
       <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="20dp" android:src="@drawable/ic_back" android:importantForAccessibility="no" />
       <ImageView android:layout_width="32dp" android:layout_height="48dp" android:src="@drawable/poster" android:scaleType="centerCrop" android:contentDescription="@string/poster_description" />
       <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="14dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/film_landscape" android:textColor="@color/ink" android:fontFamily="@font/tinos_regular" android:textSize="23sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/landscapeFilmTitle" android:text="@string/film_landscape" android:textColor="@color/ink" android:fontFamily="@font/tinos_regular" android:textSize="23sp" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/showtime" android:textColor="@color/ink" android:textSize="11sp" />
       </LinearLayout>
       <TextView android:layout_width="32dp" android:layout_height="28dp" android:gravity="center" android:text="@string/room_number" android:textColor="@color/ink" android:textSize="11sp" android:background="@drawable/room_badge" />

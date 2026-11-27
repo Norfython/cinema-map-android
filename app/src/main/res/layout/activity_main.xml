@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='utf-8'?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent">
   <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false" android:id="@+id/screenContent">
-    <FrameLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginHorizontal="20dp">
+    <FrameLayout android:id="@+id/brandHeader" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginHorizontal="20dp">
       <TextView android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center" android:text="@string/brand" android:letterSpacing="0.08" android:textColor="@color/ink" android:textStyle="bold" android:textSize="13sp" />
       <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="start|center_vertical" android:src="@drawable/ic_back" android:importantForAccessibility="no" />
       <TextView android:layout_width="28dp" android:layout_height="26dp" android:layout_gravity="end|center_vertical" android:gravity="center" android:text="@string/room_number" android:textSize="11sp" android:textColor="@color/ink" android:background="@drawable/room_badge" />
     </FrameLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
-      <ImageView android:layout_width="54dp" android:layout_height="80dp" android:src="@drawable/poster" android:scaleType="centerCrop" android:contentDescription="@string/poster_description" />
+    <LinearLayout android:id="@+id/filmHeader" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
+      <ImageView android:id="@+id/filmPoster" android:layout_width="54dp" android:layout_height="80dp" android:src="@drawable/poster" android:scaleType="centerCrop" android:contentDescription="@string/poster_description" />
       <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="0dp" android:baselineAligned="false">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/film_eyebrow" android:textSize="11sp" android:letterSpacing="0.12" android:textColor="@color/accent" android:textStyle="bold" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/film" android:textColor="@color/ink" android:fontFamily="@font/tinos_regular" android:textSize="26sp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/showtime" android:textColor="@color/ink" android:textSize="12sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/filmEyebrow" android:text="@string/film_eyebrow" android:textSize="11sp" android:letterSpacing="0.12" android:textColor="@color/accent" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/filmTitle" android:text="@string/film" android:textColor="@color/ink" android:fontFamily="@font/tinos_regular" android:textSize="26sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/filmShowtime" android:text="@string/showtime" android:textColor="@color/ink" android:textSize="12sp" />
       </LinearLayout>
     </LinearLayout>
     <com.norf.cinemamap.ui.FilterBarLayout android:id="@+id/filterBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false">
@@ -32,7 +32,8 @@
       <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/mapCount" android:text="@string/map_count" android:textSize="11sp" android:textColor="@color/ink" />
     </LinearLayout>
     <com.norf.cinemamap.map.CinemaMapView android:id="@+id/cinemaMap" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginHorizontal="20dp" android:contentDescription="@string/map_description" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false" android:minHeight="56dp">
+    <LinearLayout android:id="@+id/mapControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:id="@+id/legendRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:gravity="center_vertical" android:baselineAligned="false" android:minHeight="56dp">
       <LinearLayout android:id="@+id/seatLegend" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
           <TextView android:id="@+id/legendAvailable" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="@string/legend_available" android:textColor="@color/ink" android:textSize="12sp" />
@@ -46,7 +47,8 @@
       <TextView android:id="@+id/legendButton" android:layout_width="96dp" android:layout_height="48dp" android:gravity="center" android:text="@string/legend_button" android:textColor="@color/wine" android:textSize="12sp" />
     </LinearLayout>
     <TextView android:id="@+id/resetView" android:layout_width="match_parent" android:layout_height="48dp" android:paddingHorizontal="24dp" android:gravity="end|center_vertical" android:text="@string/reset" android:textColor="@color/wine" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/gesture_hint" android:textSize="11sp" android:paddingBottom="12dp" android:textColor="@color/ink" />
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:id="@+id/gestureHint" android:text="@string/gesture_hint" android:textSize="11sp" android:paddingBottom="12dp" android:textColor="@color/ink" />
   </LinearLayout>
   <include layout="@layout/view_selection_sheet" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

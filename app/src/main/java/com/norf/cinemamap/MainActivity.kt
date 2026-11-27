@@ -38,6 +38,8 @@ class MainActivity : AppCompatActivity() {
  private var systemBottom=0
  private var systemLeft=0
  private var systemRight=0
+ private var compactPortrait=false
+ private var portraitModeSignature=""
  private var expandedHeight=0
  private var sheetDragged=false
  private var lastLayoutSignature=""
@@ -45,7 +47,8 @@ class MainActivity : AppCompatActivity() {
  private var pendingListState: android.os.Parcelable? = null
  private var availabilityFeedback: Snackbar? = null
  private var legendDialog: androidx.appcompat.app.AlertDialog? = null
- private val landscape get() = resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE
+ // Match the inflated view tree, including while a rotation is recreating this Activity.
+ private var landscape=false
  private fun dp(value: Int)=(value*resources.displayMetrics.density).toInt()
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
@@ -53,6 +56,7 @@ class MainActivity : AppCompatActivity() {
   pendingListState=savedInstanceState?.getParcelable("selectionListState")
   binding=ActivityMainBinding.inflate(layoutInflater)
   setContentView(binding.root)
+  landscape=findViewById<View>(R.id.landscapeHeader)!=null
   sheet=ViewSelectionSheetBinding.bind(findViewById(R.id.selectionSheet))
   model=ViewModelProvider(this)[CinemaViewModel::class.java]
   ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view,insets ->
@@ -182,7 +186,7 @@ class MainActivity : AppCompatActivity() {
   binding.filterFeedback.visibility=if(active) View.VISIBLE else View.GONE
   val condition=getString(R.string.filter_condition,typeLabel(state.filter.type),statusLabel(state.filter.status))
   val count=state.matchingSeats.size
-  val emptyPortrait=count==0 && !landscape
+  val emptyPortrait=count==0 && !landscape && !compactPortrait
   binding.filterFeedback.orientation=if(emptyPortrait) android.widget.LinearLayout.VERTICAL else android.widget.LinearLayout.HORIZONTAL
   val messageParams=binding.filterMessage.layoutParams as android.widget.LinearLayout.LayoutParams
   val messageWidth=if(emptyPortrait) android.view.ViewGroup.LayoutParams.MATCH_PARENT else 0
@@ -195,7 +199,11 @@ class MainActivity : AppCompatActivity() {
   if(binding.clearFilter.layoutParams.width!=clearWidth) binding.clearFilter.layoutParams=binding.clearFilter.layoutParams.apply { width=clearWidth }
   val message=if(count==0) getString(R.string.filter_empty,condition) else getString(R.string.filter_results,count,condition)
   val fullMessage=message+if(state.outsideFilterCount>0) "\n"+getString(R.string.selection_outside_filter,state.outsideFilterCount) else ""
-  binding.filterMessage.text=if(landscape) {
+  binding.filterMessage.maxLines=if(compactPortrait) 2 else if(landscape) 1 else Int.MAX_VALUE
+  binding.filterMessage.ellipsize=if(compactPortrait || landscape) android.text.TextUtils.TruncateAt.END else null
+  binding.filterMessage.text=if(compactPortrait && count==0) {
+   getString(R.string.filter_empty_compact)+if(state.outsideFilterCount>0) "\n"+getString(R.string.selection_outside_compact,state.outsideFilterCount) else ""
+  } else if(landscape || compactPortrait) {
    if(state.outsideFilterCount>0) getString(R.string.filter_results_compact_outside,count,state.outsideFilterCount)
    else getString(R.string.filter_results_compact,count)
   } else fullMessage
@@ -203,9 +211,58 @@ class MainActivity : AppCompatActivity() {
   // Portrait has a separate count label; landscape keeps its compact map title.
   findViewById<android.widget.TextView>(R.id.mapCount)?.text=getString(R.string.map_result_count,count)
  }
+ /** Preserve the map on short phones: reduce editorial chrome before reducing interaction. */
+ private fun configurePortraitDensity(usableHeight: Int) {
+  if(landscape) {
+   val short=usableHeight/resources.displayMetrics.density<360
+   val signature="landscape:$short"
+   if(signature!=portraitModeSignature) {
+    portraitModeSignature=signature
+    findViewById<View>(R.id.landscapeHeader).layoutParams=findViewById<View>(R.id.landscapeHeader).layoutParams.apply { height=dp(if(short) 48 else 56) }
+    findViewById<android.widget.TextView>(R.id.landscapeFilmTitle).textSize=if(short) 20f else 23f
+   }
+   return
+  }
+  val heightDp=usableHeight/resources.displayMetrics.density
+  val compact=heightDp<760 || (resources.configuration.fontScale>1.15f && heightDp<880)
+  val veryShort=heightDp<590
+  val signature="$compact:$veryShort"
+  if(signature==portraitModeSignature) return
+  portraitModeSignature=signature
+  compactPortrait=compact
+  fun height(id: Int,value: Int) { findViewById<View>(id).layoutParams=findViewById<View>(id).layoutParams.apply { height=dp(value) } }
+  findViewById<View>(R.id.brandHeader).visibility=if(compact && veryShort) View.GONE else View.VISIBLE
+  height(R.id.brandHeader,if(compact) 40 else 48)
+  findViewById<View>(R.id.filmPoster).layoutParams=findViewById<View>(R.id.filmPoster).layoutParams.apply {
+   width=dp(if(compact) 36 else 54); height=dp(if(compact) 48 else 80)
+  }
+  findViewById<View>(R.id.filmEyebrow).visibility=if(compact) View.GONE else View.VISIBLE
+  findViewById<android.widget.TextView>(R.id.filmTitle).apply {
+   textSize=if(compact) { if(veryShort) 18f else 20f } else 26f
+   maxLines=if(compact && veryShort) 1 else 2
+   ellipsize=android.text.TextUtils.TruncateAt.END
+  }
+  findViewById<android.widget.TextView>(R.id.filmShowtime).textSize=if(compact) 10f else 12f
+  findViewById<View>(R.id.gestureHint).visibility=if(compact) View.GONE else View.VISIBLE
+  findViewById<View>(R.id.seatLegend).visibility=if(compact) View.GONE else View.VISIBLE
+  findViewById<android.widget.LinearLayout>(R.id.mapControls).orientation=if(compact) android.widget.LinearLayout.HORIZONTAL else android.widget.LinearLayout.VERTICAL
+  for(id in listOf(R.id.legendRow,R.id.resetView)) {
+   findViewById<View>(id).layoutParams=android.widget.LinearLayout.LayoutParams(if(compact) 0 else android.view.ViewGroup.LayoutParams.MATCH_PARENT,if(id==R.id.resetView) dp(48) else android.view.ViewGroup.LayoutParams.WRAP_CONTENT,if(compact) 1f else 0f)
+  }
+  findViewById<View>(R.id.legendRow).minimumHeight=dp(if(compact) 48 else 56)
+  binding.resetView.textSize=if(compact) 12f else 14f
+  sheet.selectionSummary.maxLines=if(compact) 1 else 2
+  sheet.selectionSummary.textSize=if(compact) 20f else 26f
+  sheet.totalPrice.textSize=if(compact) 24f else 30f
+  sheet.selectionCount.textSize=if(compact) 11f else 12f
+  (sheet.totalPrice.parent as View).layoutParams=(sheet.totalPrice.parent as View).layoutParams.apply { height=dp(if(compact) 60 else 72) }
+  renderFilters(model.uiState.value)
+ }
  private fun configureSheet() {
+  if(isDestroyed || isFinishing) return
   val height=binding.root.height-systemTop-systemBottom
   if(height<=0) return
+  configurePortraitDensity(height)
   val rootPosition=IntArray(2); val mapPosition=IntArray(2)
   binding.root.getLocationInWindow(rootPosition); binding.cinemaMap.getLocationInWindow(mapPosition)
   val mapTop=(mapPosition[1]-rootPosition[1]).coerceAtLeast(0)
@@ -213,7 +270,8 @@ class MainActivity : AppCompatActivity() {
   if(signature==lastLayoutSignature) return
   lastLayoutSignature=signature
   val landscapePeek=48+(48*resources.configuration.fontScale).toInt()
-  val peek=min(dp(if(landscape) landscapePeek else 190),height/3)
+  val portraitPeek=if(compactPortrait) 108+(26*resources.configuration.fontScale).toInt() else 190
+  val peek=min(dp(if(landscape) landscapePeek else portraitPeek),height/3)
   val target=max((height*if(landscape) 0.44f else 0.42f).toInt(),peek+dp(if(landscape) 48 else 110))
   val maximum=(binding.root.height-systemBottom-mapTop-dp(48)).coerceAtLeast(peek)
   expandedHeight=min(target,maximum)
